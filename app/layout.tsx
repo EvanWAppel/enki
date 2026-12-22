@@ -33,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
       {/* suppressHydrationWarning lets the anti-flash script add "dark" to <html>
           without React stripping it during hydration. */}
       <head suppressHydrationWarning>
