@@ -448,6 +448,25 @@ export const projects: Project[] = [
     screenshot: "/assets/screenshots/reactor-sim.png",
   },
   {
+    id: "interior-design",
+    title: "Interior Styles Field Guide",
+    description:
+      "An illustrated field guide to eighteen interior design styles, from Victorian and Art Deco to Memphis and Japandi. Each style gets a softly lit bedroom drawing, a six-color palette, the features that give it away and links to real photos, with a timeline of when each look peaked. It opens with a close look at the 1990s Global Village look.",
+    tech: ["TypeScript", "Vite", "SVG", "Vitest", "jsdom", "Cloudflare Workers"],
+    github: "https://github.com/EvanWAppel/interior-design",
+    live: "https://interior-design.evanappel.me/",
+    method:
+      "Began as a single-file Claude artifact, then went through the ROCRLL loop with Claude Code: a golden test froze the original's rendered page before any refactoring, the code was ported to strict TypeScript modules against it, and every merge got an adversarial review.",
+    proves:
+      "Porting a working prototype to strict, typed, tested TypeScript without changing a byte of what it renders.",
+    detail:
+      "A paint store's sample wall works because you see each color in a room rather than on a chip. The field guide does the same for decorating styles. Every style has a bedroom drawn in code: about a dozen small SVG primitives (a bed, a window, a plant, a lamp, a rug) composed into a scene, then lit with a lamp glow, a shaft of sunlight, grain and a vignette. Beside each drawing sit its palette, the features that give it away, its materials and links to photos. A timeline shows when each look peaked in American homes, and a long feature covers the 1990s Global Village look of coffeehouse kilims, rattan and sun plaques. The page began as a single-file Claude artifact. To port it to strict TypeScript without changing what it shows, a golden test first froze the original and compared the rendered page byte for byte, including the minified production bundle and the stylesheet. Only then was the code split into typed data, drawing primitives, scenes and renderers, served by Cloudflare as static files under a strict content security policy.",
+    honestNote:
+      "What is real: every drawing, palette and timeline bar renders from typed data, and a test fails if one byte of the page differs from the original artifact. Where it stops: it is a reference guide, not a decorating tool. The timeline years are rough peaks, the drawings are illustrations rather than photos, and every fact on the page is listed in a review file for checking by hand.",
+    roleTags: ["Full-Stack"],
+    screenshot: "/assets/screenshots/interior-design.png",
+  },
+  {
     id: "roodle",
     title: "Roodle: Draw and Guess with Friends",
     description:
