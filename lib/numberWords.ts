@@ -25,8 +25,15 @@ const WORDS = [
   "twenty",
 ];
 
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+
 export function numberToWord(n: number): string {
-  return WORDS[n] ?? String(n);
+  if (WORDS[n]) return WORDS[n];
+  if (Number.isInteger(n) && n > 20 && n < 100) {
+    const unit = n % 10;
+    return TENS[Math.floor(n / 10)] + (unit ? `-${WORDS[unit]}` : "");
+  }
+  return String(n);
 }
 
 export function capitalize(s: string): string {

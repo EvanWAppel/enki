@@ -10,9 +10,15 @@ describe("numberToWord", () => {
     expect(numberToWord(20)).toBe("twenty");
   });
 
+  it("spells counts up to ninety-nine with tens and a hyphen", () => {
+    expect(numberToWord(21)).toBe("twenty-one");
+    expect(numberToWord(30)).toBe("thirty");
+    expect(numberToWord(99)).toBe("ninety-nine");
+  });
+
   it("falls back to the numeral outside the table", () => {
-    expect(numberToWord(21)).toBe("21");
     expect(numberToWord(100)).toBe("100");
+    expect(numberToWord(-1)).toBe("-1");
   });
 });
 

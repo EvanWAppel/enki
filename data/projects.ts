@@ -429,6 +429,25 @@ export const projects: Project[] = [
     // Local CLI: no live link by nature; leads with the monogram fallback.
   },
   {
+    id: "reactor-sim",
+    title: "reactor-sim: Reactor Accident Simulator",
+    description:
+      "A browser simulator of five reactor accidents: Three Mile Island, Chernobyl, Fukushima, Windscale, and SL-1. Run each plant as it was meant to run, replay how it failed, take the controls at the moment it went wrong, and switch on the design change that would have saved it.",
+    tech: ["JavaScript", "SVG", "node:test", "ESLint", "Cloudflare Pages"],
+    github: "https://github.com/EvanWAppel/reactor-sim",
+    live: "https://reactor-sim.evanappel.me/",
+    method:
+      "Claude Code through the ROCRLL loop: characterization tests that pin every replay, alternate action, and design fix, an adversarial review before launch, and each trade-off logged in a decision record.",
+    proves:
+      "Small, testable physics models built from published accident timelines, turned into something a non-specialist can run, break, and fix.",
+    detail:
+      "A flight simulator lets a pilot meet an engine fire at the worst possible moment, make the wrong call, and try again with nothing lost. reactor-sim does the same for five nuclear accidents. Each plant runs on a small teaching model that keeps only the feedback loops that mattered: steam that adds power in Chernobyl's graphite core, decay heat that keeps boiling Fukushima's water long after shutdown, stored energy that heats Windscale's graphite by itself. The constants are tuned so each replay follows the published timeline, and the gauges show what the control room was told next to what was actually happening, including the Three Mile Island valve light that reported the command rather than the valve. From the decisive moment you can take the controls, or switch on a fix such as redesigned control rods or generators on high ground and watch the same accident end quietly. A headless test suite runs every replay, alternate action, and fix, so a model cannot drift without a test failing.",
+    honestNote:
+      "What is real: five plants, each with a replay, a take-over point, three alternate actions, and design fixes, in plain JavaScript with no build step, plus tests that pin each model's behavior, such as Chernobyl's explosion arriving seconds after the shutdown button. Where it stops: these are simplified teaching models tuned to match the record, so agreeing with history is by construction rather than prediction, and the page says plainly not to use them for engineering. The page wiring itself has no runtime test yet. It began as a Claude artifact before moving into its own public repo.",
+    featured: true,
+    screenshot: "/assets/screenshots/reactor-sim.png",
+  },
+  {
     id: "roodle",
     title: "Roodle: Draw and Guess with Friends",
     description:
