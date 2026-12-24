@@ -463,17 +463,18 @@ export const projects: Project[] = [
     proves:
       "Taking a working prototype to a maintainable, cited production site without changing a number, by pinning its behavior in tests before touching the code.",
     detail:
-      "Power Mix works like a mixing board for the national grid. Each of eight sources is a fader on a radar chart, set to its share of the 4,425 TWh the US generated in 2025. Pull one toward the center and its plants close: power and running cost fall. Push another outward to fill the gap and the page prices the build, from new plants and grid hookups to the batteries needed when the replacement is less dependable at peak demand. It also tracks the land each mix takes, compared with the size of US states, and how far each source can grow before it runs out of suitable sites or fuel. A guide to the eight plant types covers how each one works, its environmental record, its economics, and how it could improve. The page began as a single-file Claude artifact. To make it maintainable without changing what it shows, a test harness first froze the original: it replays 42 user journeys (presets, drags, keyboard input, undo, saved state) and compares everything rendered, including focus and control state, against the frozen copy. Only then was the code split into plain ES modules, with the cost model pure and unit-tested, served by Cloudflare as static files under a strict content security policy.",
+      "Power Mix works like a mixing board for the national grid. Each of eight sources is a fader on a radar chart, set to its share of the 4,425 TWh the US generated in 2025. Pull one toward the center and its plants close: power and running cost fall. Push another outward to fill the gap and the page prices the build, from new plants and grid hookups to the batteries needed when the replacement is less dependable at peak demand. It also tracks the land each mix takes, compared with the size of US states, and how far each source can grow before it runs out of suitable sites or fuel. A guide to the eight plant types covers how each one works, its environmental record, its economics, and how it could improve. The page began as a single-file Claude artifact. To make it maintainable without changing what it shows, a test harness first froze the original: it replays 41 user journeys (presets, drags, keyboard input, undo, saved state) and compares everything rendered, including focus and control state, against the frozen copy. Only then was the code split into plain ES modules, with the cost model pure and unit-tested, served by Cloudflare as static files under a strict content security policy.",
     honestNote:
       "What is real: every figure comes from a cited public source, and all of them are listed in a review file for checking against those sources by hand. Where it stops: it is a teaching model, not a grid simulation. Costs are averages and midpoints, fuel stays at 2025 prices, it does not model hour-by-hour supply or new transmission lines, and each source's reliability at peak demand is a single rating.",
     roleTags: ["Full-Stack", "Developer Advocacy"],
+    featured: true,
     screenshot: "/assets/screenshots/power-mix.png",
   },
   {
     id: "fill-lake-mead",
     title: "Fill Lake Mead: Three Ways to Refill a Reservoir",
     description:
-      "A what-if simulator that refills Lake Mead from about 7.1 to 26.12 million acre-feet three ways: rain on Las Vegas or across the Colorado River basin, a pipeline of desalinated Pacific water, or historic American floods borrowed between any two dates. Each shows rough costs and consequences, from terrain-simulated flood depths on USGS elevation data to a pipeline's emissions and land use.",
+      "A what-if simulator that refills Lake Mead from about 7.1 to 26.12 million acre-feet three ways: rain on Las Vegas or across the Colorado River basin, a pipeline of desalinated Pacific water, or historic American floods borrowed between any two dates. Each shows rough costs and consequences, from terrain-simulated flood depths on public elevation data to a pipeline's emissions and land use.",
     tech: ["JavaScript", "ES Modules", "node:test", "ESLint", "Cloudflare Workers"],
     github: "https://github.com/EvanWAppel/fill-lake-mead",
     live: "https://fill-lake-mead.evanappel.me/",
@@ -498,11 +499,11 @@ export const projects: Project[] = [
     title: "Superfund: Western Cleanup Sites, Mapped",
     description:
       "An interactive map of the 220 Superfund National Priorities List sites in California, Idaho, Nevada, Oregon and Washington. Filter by state, status, site type, contaminant, owner or free text, then open a site to read its history, hazard score, contaminants and dates, and how the program works and who pays for it.",
-    tech: ["JavaScript", "D3", "TopoJSON", "Cloudflare Workers"],
+    tech: ["JavaScript", "D3", "TopoJSON", "Cloudflare"],
     github: "https://github.com/EvanWAppel/superfund",
     live: "https://superfund.evanappel.me/",
     method:
-      "Began as a Claude artifact. A TypeScript port is underway through the ROCRLL loop with Claude Code, with the original page as the test oracle: a jsdom harness records what it shows across fixed scenarios, and the rebuild has to match.",
+      "Began as a Claude artifact. The live page is that original. A TypeScript port is underway on branches through the ROCRLL loop with Claude Code, with the original as the test oracle: a jsdom harness will record what it shows across fixed scenarios, and the rebuild will have to match.",
     featured: true,
   },
   {
@@ -561,7 +562,7 @@ export const projects: Project[] = [
     tech: ["TypeScript", "Vite", "Vitest", "jsdom"],
     github: "https://github.com/EvanWAppel/consumer-credit",
     method:
-      "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code, with the original page as the test oracle and the loan model and IRR solver in pure, unit-tested modules.",
+      "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code, with the original page as the test oracle and the loan model and IRR solver planned as pure, unit-tested modules.",
     wip: true,
   },
   {
@@ -572,7 +573,7 @@ export const projects: Project[] = [
     tech: ["TypeScript", "Canvas", "Vite", "Vitest"],
     github: "https://github.com/EvanWAppel/traffic-jam",
     method:
-      "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code: a seeded random source drives the original simulation, and the port must reproduce every car's state step by step.",
+      "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code: a seeded random source will drive the original simulation, and the port will have to reproduce every car's state step by step.",
     wip: true,
   },
   {

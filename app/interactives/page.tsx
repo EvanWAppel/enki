@@ -33,7 +33,7 @@ function InteractiveCard({ project }: { project: Project }) {
       <p className="text-sm text-muted leading-relaxed flex-1">{project.description}</p>
       <div className="flex flex-wrap gap-x-4 gap-y-2 text-neutral-700 dark:text-neutral-300">
         {project.live && (
-          <a href={project.live} target="_blank" rel="noopener" className={`${linkClass} text-accent`}>
+          <a href={project.live} target="_blank" rel="noopener noreferrer" className={`${linkClass} text-accent`}>
             Open <ArrowUpRight size={16} aria-hidden="true" />
             <span className="sr-only"> {name} (opens in a new tab)</span>
           </a>
@@ -44,7 +44,7 @@ function InteractiveCard({ project }: { project: Project }) {
           </Link>
         )}
         {project.github && (
-          <a href={project.github} target="_blank" rel="noopener" className={linkClass}>
+          <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
             <GithubIcon size={15} /> Source<span className="sr-only"> for {name} on GitHub</span>
           </a>
         )}
