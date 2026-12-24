@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
 import { projects } from "@/data/projects";
 
 describe("projects data", () => {
@@ -212,5 +213,17 @@ describe("projects data", () => {
         );
       }
     }
+  });
+
+  it("lists reactor-sim as a shipped public project with its screenshot", () => {
+    const p = projects.find((x) => x.id === "reactor-sim");
+    expect(p, "reactor-sim card is missing").toBeTruthy();
+    expect(p?.live).toBe("https://reactor-sim.evanappel.me/");
+    expect(p?.github).toBe("https://github.com/EvanWAppel/reactor-sim");
+    expect(p?.wip).toBeFalsy();
+    expect(p?.screenshot).toBe("/assets/screenshots/reactor-sim.png");
+    expect(existsSync(`public${p?.screenshot}`), "screenshot file exists").toBe(true);
+    for (const k of ["proves", "detail", "honestNote", "method"] as const) expect(p?.[k], k).toBeTruthy();
+    expect(JSON.stringify(p), "house style is em-dash-free").not.toMatch(/\u2014|—/);
   });
 });
