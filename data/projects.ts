@@ -358,6 +358,25 @@ export const projects: Project[] = [
     logo: "/assets/logos/projects/mondaugen.svg",
   },
   {
+    id: "power-mix",
+    title: "Power Mix: Rebalancing America's Electricity",
+    description:
+      "An interactive radar chart of 2025 US electricity generation. Pull a source like coal or gas in, push wind, solar or nuclear out, and watch total power, the yearly running cost, the bill to build the replacements, and the land they take change as you go, every figure cited to EIA, Lazard, PJM and other public sources.",
+    tech: ["JavaScript", "ES Modules", "SVG", "Vitest", "jsdom", "Cloudflare Workers"],
+    github: "https://github.com/EvanWAppel/power-mix",
+    live: "https://power-mix.evanappel.me/",
+    method:
+      "Began as a single-file Claude artifact, then went through the ROCRLL loop with Claude Code: a golden test froze the original's behavior before any refactoring, the code was split into tested modules against it, and every merge got an adversarial review.",
+    proves:
+      "Taking a working prototype to a maintainable, cited production site without changing a number, by pinning its behavior in tests before touching the code.",
+    detail:
+      "Power Mix works like a mixing board for the national grid. Each of eight sources is a fader on a radar chart, set to its share of the 4,425 TWh the US generated in 2025. Pull one toward the center and its plants close: power and running cost fall. Push another outward to fill the gap and the page prices the build, from new plants and grid hookups to the batteries needed when the replacement is less dependable at peak demand. It also tracks the land each mix takes, compared with the size of US states, and how far each source can grow before it runs out of suitable sites or fuel. A guide to the eight plant types covers how each one works, its environmental record, its economics, and how it could improve. The page began as a single-file Claude artifact. To make it maintainable without changing what it shows, a test harness first froze the original: it replays 42 user journeys (presets, drags, keyboard input, undo, saved state) and compares everything rendered, including focus and control state, against the frozen copy. Only then was the code split into plain ES modules, with the cost model pure and unit-tested, served by Cloudflare as static files under a strict content security policy.",
+    honestNote:
+      "What is real: every figure comes from a cited public source, and all of them are listed in a review file for checking against those sources by hand. Where it stops: it is a teaching model, not a grid simulation. Costs are averages and midpoints, fuel stays at 2025 prices, it does not model hour-by-hour supply or new transmission lines, and each source's reliability at peak demand is a single rating.",
+    roleTags: ["Full-Stack", "Developer Advocacy"],
+    screenshot: "/assets/screenshots/power-mix.png",
+  },
+  {
     id: "boor",
     title: "Boor: AI Dungeons & Dragons Table",
     description:

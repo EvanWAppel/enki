@@ -213,4 +213,16 @@ describe("projects data", () => {
       }
     }
   });
+  it("lists power-mix (the US power mix explorer) with a detail page and screenshot", () => {
+    const pm = projects.find((p) => p.id === "power-mix");
+    expect(pm, "power-mix project is missing").toBeTruthy();
+    expect(pm?.title).toMatch(/^Power Mix:/);
+    expect(pm?.live).toBe("https://power-mix.evanappel.me/");
+    expect(pm?.github).toBe("https://github.com/EvanWAppel/power-mix");
+    expect(pm?.screenshot).toBe("/assets/screenshots/power-mix.png");
+    expect(pm?.detail, "power-mix needs a detail page").toBeTruthy();
+    expect(pm?.proves, "power-mix needs a proves line").toBeTruthy();
+    for (const k of ["description", "method", "proves", "detail", "honestNote"] as const)
+      expect(pm?.[k], `power-mix ${k} should be em-dash-free`).not.toMatch(/\u2014/);
+  });
 });

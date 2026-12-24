@@ -1,6 +1,6 @@
 // Spell small counts as words so copy reads naturally ("eleven working
 // applications") while the number itself is derived from the data, never
-// hard-coded. Falls back to the numeral for counts outside the table.
+// hard-coded. Spells up to ninety-nine; falls back to the numeral beyond that.
 const WORDS = [
   "zero",
   "one",
@@ -25,8 +25,15 @@ const WORDS = [
   "twenty",
 ];
 
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+
 export function numberToWord(n: number): string {
-  return WORDS[n] ?? String(n);
+  if (WORDS[n]) return WORDS[n];
+  if (Number.isInteger(n) && n > 20 && n < 100) {
+    const unit = n % 10;
+    return unit ? `${TENS[Math.floor(n / 10)]}-${WORDS[unit]}` : TENS[n / 10];
+  }
+  return String(n);
 }
 
 export function capitalize(s: string): string {
