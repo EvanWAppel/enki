@@ -50,6 +50,12 @@ const PACKAGES = [
   { label: "Advanced package", file: "signal-sheets-advanced.pdf" },
 ];
 
+// Card titles that would otherwise repeat another card's, keyed by topic key.
+// Wording follows the signal-sheets README.
+const TOPIC_LABELS: Record<string, string> = {
+  "revl-technical-2p": "REVL, with a worked example",
+};
+
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 
 function decode(s: string): string {
@@ -128,7 +134,7 @@ export function buildManifest(
       const editions = [...eds].sort((a, b) => editionRank(a) - editionRank(b));
       return {
         key,
-        topic: editions[0].topic,
+        topic: TOPIC_LABELS[key] ?? editions[0].topic,
         category: editions[0].category,
         editions,
         rank: Math.min(...editions.map(rank)),

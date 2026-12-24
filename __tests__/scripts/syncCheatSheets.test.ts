@@ -137,6 +137,19 @@ describe("buildManifest", () => {
     expect(m.groups.find((g) => g.id === "advanced")!.topics[0].topic).toBe("AWS for data analysts");
   });
 
+  it("relabels the REVL two-pager so it doesn't read as a duplicate of the one-pager", () => {
+    const revl2p = parseSheet(
+      "revl-technical-2p.html",
+      sheet(
+        "REVL — Technical edition, two pages",
+        "<b>Technical</b><span>Signal Sheets · Working with AI</span>",
+        "REVL: work with AI <em>in a loop</em>",
+      ),
+    )!;
+    const m = buildManifest([revl2p], [], { repo: "r", commit: "c" }, []);
+    expect(m.groups[0].topics[0].topic).toBe("REVL, with a worked example");
+  });
+
   it("orders topics by README position, then alphabetically for unlisted ones", () => {
     const sql = parseSheet(
       "sql-technical.html",
