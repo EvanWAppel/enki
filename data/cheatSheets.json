@@ -1,0 +1,718 @@
+{
+  "source": {
+    "repo": "EvanWAppel/signal-sheets",
+    "commit": "a60994e6ab44177714f25553a80d966228a946a8"
+  },
+  "groups": [
+    {
+      "id": "core",
+      "title": "The basics",
+      "blurb": "Each topic comes in two editions: Technical, for someone who needs to start doing it today, and Executive, a plain-language overview for non-technical readers.",
+      "topics": [
+        {
+          "key": "revl",
+          "topic": "REVL",
+          "category": "Working with AI",
+          "editions": [
+            {
+              "slug": "revl-technical",
+              "key": "revl",
+              "group": "core",
+              "topic": "REVL",
+              "edition": "Technical",
+              "category": "Working with AI",
+              "headline": "REVL: work with AI in a loop",
+              "pages": 1,
+              "pdf": "/cheat-sheets/revl-technical.pdf"
+            },
+            {
+              "slug": "revl-executive",
+              "key": "revl",
+              "group": "core",
+              "topic": "REVL",
+              "edition": "Executive",
+              "category": "Working with AI",
+              "headline": "AI makes analysts faster. REVL keeps them accountable.",
+              "pages": 1,
+              "pdf": "/cheat-sheets/revl-executive.pdf"
+            }
+          ]
+        },
+        {
+          "key": "git",
+          "topic": "Git",
+          "category": "Version control",
+          "editions": [
+            {
+              "slug": "git-technical",
+              "key": "git",
+              "group": "core",
+              "topic": "Git",
+              "edition": "Technical",
+              "category": "Version control",
+              "headline": "Git for analysts: the daily loop",
+              "pages": 1,
+              "pdf": "/cheat-sheets/git-technical.pdf"
+            },
+            {
+              "slug": "git-executive",
+              "key": "git",
+              "group": "core",
+              "topic": "Git",
+              "edition": "Executive",
+              "category": "Version control",
+              "headline": "Version control turns analysis into an auditable asset",
+              "pages": 1,
+              "pdf": "/cheat-sheets/git-executive.pdf"
+            }
+          ]
+        },
+        {
+          "key": "python",
+          "topic": "Python",
+          "category": "Python",
+          "editions": [
+            {
+              "slug": "python-technical",
+              "key": "python",
+              "group": "core",
+              "topic": "Python",
+              "edition": "Technical",
+              "category": "Python",
+              "headline": "Python, getting started: a clean first project",
+              "pages": 1,
+              "pdf": "/cheat-sheets/python-technical.pdf"
+            },
+            {
+              "slug": "python-executive",
+              "key": "python",
+              "group": "core",
+              "topic": "Python",
+              "edition": "Executive",
+              "category": "Python",
+              "headline": "Why analytics teams are moving to Python",
+              "pages": 1,
+              "pdf": "/cheat-sheets/python-executive.pdf"
+            }
+          ]
+        },
+        {
+          "key": "sql",
+          "topic": "SQL",
+          "category": "SQL",
+          "editions": [
+            {
+              "slug": "sql-technical",
+              "key": "sql",
+              "group": "core",
+              "topic": "SQL",
+              "edition": "Technical",
+              "category": "SQL",
+              "headline": "SQL your teammates can read and trust",
+              "pages": 1,
+              "pdf": "/cheat-sheets/sql-technical.pdf"
+            },
+            {
+              "slug": "sql-executive",
+              "key": "sql",
+              "group": "core",
+              "topic": "SQL",
+              "edition": "Executive",
+              "category": "SQL",
+              "headline": "One source of truth, queried directly",
+              "pages": 1,
+              "pdf": "/cheat-sheets/sql-executive.pdf"
+            }
+          ]
+        },
+        {
+          "key": "agentic",
+          "topic": "Agentic AI",
+          "category": "Working with AI",
+          "editions": [
+            {
+              "slug": "agentic-technical",
+              "key": "agentic",
+              "group": "core",
+              "topic": "Agentic AI",
+              "edition": "Technical",
+              "category": "Working with AI",
+              "headline": "Agentic AI: the working vocabulary",
+              "pages": 1,
+              "pdf": "/cheat-sheets/agentic-technical.pdf"
+            },
+            {
+              "slug": "agentic-executive",
+              "key": "agentic",
+              "group": "core",
+              "topic": "Agentic AI",
+              "edition": "Executive",
+              "category": "Working with AI",
+              "headline": "Agentic AI: from answers to actions",
+              "pages": 1,
+              "pdf": "/cheat-sheets/agentic-executive.pdf"
+            }
+          ]
+        },
+        {
+          "key": "agile",
+          "topic": "Agile",
+          "category": "Agile project management",
+          "editions": [
+            {
+              "slug": "agile-technical",
+              "key": "agile",
+              "group": "core",
+              "topic": "Agile",
+              "edition": "Technical",
+              "category": "Agile project management",
+              "headline": "Agile: short loops, honest feedback",
+              "pages": 1,
+              "pdf": "/cheat-sheets/agile-technical.pdf"
+            },
+            {
+              "slug": "agile-executive",
+              "key": "agile",
+              "group": "core",
+              "topic": "Agile",
+              "edition": "Executive",
+              "category": "Agile project management",
+              "headline": "Agile: value in small, visible pieces",
+              "pages": 1,
+              "pdf": "/cheat-sheets/agile-executive.pdf"
+            }
+          ]
+        },
+        {
+          "key": "sdlc",
+          "topic": "SDLC",
+          "category": "Software development life cycle",
+          "editions": [
+            {
+              "slug": "sdlc-technical",
+              "key": "sdlc",
+              "group": "core",
+              "topic": "SDLC",
+              "edition": "Technical",
+              "category": "Software development life cycle",
+              "headline": "SDLC: idea to production",
+              "pages": 1,
+              "pdf": "/cheat-sheets/sdlc-technical.pdf"
+            },
+            {
+              "slug": "sdlc-executive",
+              "key": "sdlc",
+              "group": "core",
+              "topic": "SDLC",
+              "edition": "Executive",
+              "category": "Software development life cycle",
+              "headline": "SDLC: controls that make speed safe",
+              "pages": 1,
+              "pdf": "/cheat-sheets/sdlc-executive.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-pager",
+      "title": "Two-pagers",
+      "blurb": "Technical-only sheets, printed front and back.",
+      "topics": [
+        {
+          "key": "revl-technical-2p",
+          "topic": "REVL, with a worked example",
+          "category": "Working with AI",
+          "editions": [
+            {
+              "slug": "revl-technical-2p",
+              "key": "revl-technical-2p",
+              "group": "two-pager",
+              "topic": "REVL",
+              "edition": "Technical",
+              "category": "Working with AI",
+              "headline": "REVL: work with AI in a loop",
+              "pages": 2,
+              "pdf": "/cheat-sheets/revl-technical-2p.pdf"
+            }
+          ]
+        },
+        {
+          "key": "claude-code",
+          "topic": "Claude Code",
+          "category": "Working with AI",
+          "editions": [
+            {
+              "slug": "claude-code-technical",
+              "key": "claude-code",
+              "group": "two-pager",
+              "topic": "Claude Code",
+              "edition": "Start here",
+              "category": "Working with AI",
+              "headline": "Claude Code: hand off the typing, keep the judgment",
+              "pages": 2,
+              "pdf": "/cheat-sheets/claude-code-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "regex",
+          "topic": "Regex",
+          "category": "Regex for analysts",
+          "editions": [
+            {
+              "slug": "regex-technical",
+              "key": "regex",
+              "group": "two-pager",
+              "topic": "Regex",
+              "edition": "Technical",
+              "category": "Regex for analysts",
+              "headline": "Regex: describe the shape of text",
+              "pages": 2,
+              "pdf": "/cheat-sheets/regex-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "command-line",
+          "topic": "The command line",
+          "category": "The command line",
+          "editions": [
+            {
+              "slug": "command-line-technical",
+              "key": "command-line",
+              "group": "two-pager",
+              "topic": "The command line",
+              "edition": "Technical",
+              "category": "The command line",
+              "headline": "The command line: talk to the chef",
+              "pages": 2,
+              "pdf": "/cheat-sheets/command-line-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "agents-md",
+          "topic": "AGENTS.md",
+          "category": "Working with AI",
+          "editions": [
+            {
+              "slug": "agents-md-technical",
+              "key": "agents-md",
+              "group": "two-pager",
+              "topic": "AGENTS.md",
+              "edition": "Technical",
+              "category": "Working with AI",
+              "headline": "AGENTS.md: a note on the monitor",
+              "pages": 2,
+              "pdf": "/cheat-sheets/agents-md-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "notebooks-vs-scripts",
+          "topic": "Notebooks vs scripts",
+          "category": "Working with AI",
+          "editions": [
+            {
+              "slug": "notebooks-vs-scripts-technical",
+              "key": "notebooks-vs-scripts",
+              "group": "two-pager",
+              "topic": "Notebooks vs scripts",
+              "edition": "Technical",
+              "category": "Working with AI",
+              "headline": "Notebook or script? Who's typing?",
+              "pages": 2,
+              "pdf": "/cheat-sheets/notebooks-vs-scripts-technical.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced",
+      "blurb": "For analysts past the basics.",
+      "topics": [
+        {
+          "key": "coding-practices",
+          "topic": "Good coding practices",
+          "category": "Craft",
+          "editions": [
+            {
+              "slug": "coding-practices-technical",
+              "key": "coding-practices",
+              "group": "advanced",
+              "topic": "Good coding practices",
+              "edition": "Technical",
+              "category": "Craft",
+              "headline": "Write code for the next reader",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/coding-practices-technical.pdf"
+            },
+            {
+              "slug": "coding-practices-executive",
+              "key": "coding-practices",
+              "group": "advanced",
+              "topic": "Good coding practices",
+              "edition": "Executive",
+              "category": "Craft",
+              "headline": "Code quality is a loan with interest",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/coding-practices-executive.pdf"
+            }
+          ]
+        },
+        {
+          "key": "type-hints",
+          "topic": "Python type hints",
+          "category": "Craft",
+          "editions": [
+            {
+              "slug": "type-hints-technical",
+              "key": "type-hints",
+              "group": "advanced",
+              "topic": "Python type hints",
+              "edition": "Technical",
+              "category": "Craft",
+              "headline": "Type hints: labels on the wires",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/type-hints-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "data-structures",
+          "topic": "Data structures",
+          "category": "Craft",
+          "editions": [
+            {
+              "slug": "data-structures-technical",
+              "key": "data-structures",
+              "group": "advanced",
+              "topic": "Data structures",
+              "edition": "Technical",
+              "category": "Craft",
+              "headline": "Data structures: the right container",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/data-structures-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "ml-python",
+          "topic": "Machine learning with Python",
+          "category": "Machine learning",
+          "editions": [
+            {
+              "slug": "ml-python-technical",
+              "key": "ml-python",
+              "group": "advanced",
+              "topic": "Machine learning with Python",
+              "edition": "Technical",
+              "category": "Machine learning",
+              "headline": "Machine learning, done honestly",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/ml-python-technical.pdf"
+            },
+            {
+              "slug": "ml-python-executive",
+              "key": "ml-python",
+              "group": "advanced",
+              "topic": "Machine learning",
+              "edition": "Executive",
+              "category": "Machine learning",
+              "headline": "Machine learning: a forecast, not an oracle",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/ml-python-executive.pdf"
+            }
+          ]
+        },
+        {
+          "key": "feature-selection",
+          "topic": "Feature selection",
+          "category": "Machine learning",
+          "editions": [
+            {
+              "slug": "feature-selection-technical",
+              "key": "feature-selection",
+              "group": "advanced",
+              "topic": "Feature selection",
+              "edition": "Technical",
+              "category": "Machine learning",
+              "headline": "Feature selection: pack light",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/feature-selection-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "snowflake",
+          "topic": "Snowflake",
+          "category": "Data platforms",
+          "editions": [
+            {
+              "slug": "snowflake-technical",
+              "key": "snowflake",
+              "group": "advanced",
+              "topic": "Snowflake",
+              "edition": "Technical",
+              "category": "Data platforms",
+              "headline": "Snowflake: pay by the minute",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/snowflake-technical.pdf"
+            },
+            {
+              "slug": "snowflake-executive",
+              "key": "snowflake",
+              "group": "advanced",
+              "topic": "Snowflake",
+              "edition": "Executive",
+              "category": "Data platforms",
+              "headline": "Snowflake: pay for the questions you ask",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/snowflake-executive.pdf"
+            }
+          ]
+        },
+        {
+          "key": "aws",
+          "topic": "AWS for data analysts",
+          "category": "Data platforms",
+          "editions": [
+            {
+              "slug": "aws-technical",
+              "key": "aws",
+              "group": "advanced",
+              "topic": "AWS for data analysts",
+              "edition": "Technical",
+              "category": "Data platforms",
+              "headline": "AWS for analysts: the short list",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/aws-technical.pdf"
+            },
+            {
+              "slug": "aws-executive",
+              "key": "aws",
+              "group": "advanced",
+              "topic": "AWS for analytics",
+              "edition": "Executive",
+              "category": "Data platforms",
+              "headline": "AWS for analytics: a toolbox, not a product",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/aws-executive.pdf"
+            }
+          ]
+        },
+        {
+          "key": "languages",
+          "topic": "Programming languages compared",
+          "category": "Beyond Python",
+          "editions": [
+            {
+              "slug": "languages-technical",
+              "key": "languages",
+              "group": "advanced",
+              "topic": "Programming languages compared",
+              "edition": "Technical",
+              "category": "Beyond Python",
+              "headline": "Languages: tools, not tribes",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/languages-technical.pdf"
+            },
+            {
+              "slug": "languages-executive",
+              "key": "languages",
+              "group": "advanced",
+              "topic": "Programming languages",
+              "edition": "Executive",
+              "category": "Beyond Python",
+              "headline": "Choosing a language is a hiring decision",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/languages-executive.pdf"
+            }
+          ]
+        },
+        {
+          "key": "typescript",
+          "topic": "TypeScript",
+          "category": "Beyond Python",
+          "editions": [
+            {
+              "slug": "typescript-technical",
+              "key": "typescript",
+              "group": "advanced",
+              "topic": "TypeScript",
+              "edition": "Technical",
+              "category": "Beyond Python",
+              "headline": "TypeScript: JS with a seatbelt",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/typescript-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "java",
+          "topic": "Java",
+          "category": "Beyond Python",
+          "editions": [
+            {
+              "slug": "java-technical",
+              "key": "java",
+              "group": "advanced",
+              "topic": "Java",
+              "edition": "Technical",
+              "category": "Beyond Python",
+              "headline": "Java: the enterprise workhorse",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/java-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "kotlin",
+          "topic": "Kotlin",
+          "category": "Beyond Python",
+          "editions": [
+            {
+              "slug": "kotlin-technical",
+              "key": "kotlin",
+              "group": "advanced",
+              "topic": "Kotlin",
+              "edition": "Technical",
+              "category": "Beyond Python",
+              "headline": "Kotlin: Java, minus the paperwork",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/kotlin-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "rust",
+          "topic": "Rust",
+          "category": "Beyond Python",
+          "editions": [
+            {
+              "slug": "rust-technical",
+              "key": "rust",
+              "group": "advanced",
+              "topic": "Rust",
+              "edition": "Technical",
+              "category": "Beyond Python",
+              "headline": "Rust: fast, safe, and strict about it",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/rust-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "big-o",
+          "topic": "Big-O notation",
+          "category": "Craft",
+          "editions": [
+            {
+              "slug": "big-o-technical",
+              "key": "big-o",
+              "group": "advanced",
+              "topic": "Big-O notation",
+              "edition": "Technical",
+              "category": "Craft",
+              "headline": "Big-O: how work grows",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/big-o-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "mcp",
+          "topic": "MCP",
+          "category": "AI engineering",
+          "editions": [
+            {
+              "slug": "mcp-technical",
+              "key": "mcp",
+              "group": "advanced",
+              "topic": "MCP",
+              "edition": "Technical",
+              "category": "AI engineering",
+              "headline": "MCP: one plug for every tool",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/mcp-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "langchain",
+          "topic": "LangChain",
+          "category": "AI engineering",
+          "editions": [
+            {
+              "slug": "langchain-technical",
+              "key": "langchain",
+              "group": "advanced",
+              "topic": "LangChain",
+              "edition": "Technical",
+              "category": "AI engineering",
+              "headline": "LangChain: parts for agents",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/langchain-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "databases",
+          "topic": "Databases compared",
+          "category": "Data platforms",
+          "editions": [
+            {
+              "slug": "databases-technical",
+              "key": "databases",
+              "group": "advanced",
+              "topic": "Databases compared",
+              "edition": "Technical",
+              "category": "Data platforms",
+              "headline": "Databases: pick by the question",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/databases-technical.pdf"
+            }
+          ]
+        },
+        {
+          "key": "graph-databases",
+          "topic": "Graph databases",
+          "category": "Data platforms",
+          "editions": [
+            {
+              "slug": "graph-databases-technical",
+              "key": "graph-databases",
+              "group": "advanced",
+              "topic": "Graph databases",
+              "edition": "Technical",
+              "category": "Data platforms",
+              "headline": "Graph databases: connections first",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/graph-databases-technical.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "label": "Technical package",
+      "pdf": "/cheat-sheets/packages/signal-sheets-technical.pdf",
+      "sizeBytes": 3266905
+    },
+    {
+      "label": "Executive package",
+      "pdf": "/cheat-sheets/packages/signal-sheets-executive.pdf",
+      "sizeBytes": 2310720
+    },
+    {
+      "label": "Advanced package",
+      "pdf": "/cheat-sheets/packages/signal-sheets-advanced.pdf",
+      "sizeBytes": 3709886
+    }
+  ]
+}

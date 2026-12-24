@@ -96,3 +96,26 @@ daltrey card. The showcase needs a real screenshot per card, and the demos alrea
 synthetic data. Naming the collaborator's actual contribution is honest about shared work. homestar's method
 line claims only test-first work, PR sign-offs and CI until its adversarial reviews are done.
 Evan confirmed the ordering, the daltrey card and figures, and the credit on 2026-11-21.
+
+## 2026-12-24 — Cheat Sheets tab: a synced PDF snapshot of signal-sheets
+
+**Context.** Evan wanted the Signal Sheets one-pagers (`EvanWAppel/signal-sheets`, public)
+reachable from a tab in the site's top nav. The repo holds each sheet as print-sized HTML
+(US Letter) and as a rendered PDF, plus technical, executive and advanced package PDFs.
+
+**Chosen.** A `/cheat-sheets` page (tab label "Cheat Sheets") listing all 42 sheets in the
+README's three groups, with each edition opening its PDF and the three packages as
+downloads. `scripts/sync-cheat-sheets.mts` copies the PDFs into `public/cheat-sheets/` and
+writes `data/cheatSheets.json` from the sheet HTML. Re-running it plus a PR is how updates
+land. With an eighth tab the desktop nav no longer fits at 768px, so it now switches to the
+hamburger below `lg` (1024px) instead of `md`.
+
+**Rejected.** Serving the HTML sheets (letter-sized, poor on phones); porting them to
+native pages (drifts from the source); fetching from GitHub at build time (every Vercel
+build would depend on GitHub, and updates still need a redeploy); linking out to GitHub's
+PDF viewer; tightening nav gaps to stay at `md` (too close to call without a browser).
+
+**Why.** PDFs keep the print-perfect layout the sheets were designed for. A committed
+snapshot keeps the build offline-safe and makes every content change reviewable. The
+cost is about 22 MB of PDFs in the repo per sync. Evan chose scope, format, sync and label
+on 2026-12-24. The nav breakpoint change is pending his confirmation.

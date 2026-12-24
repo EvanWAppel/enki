@@ -17,6 +17,7 @@ const externalLinks = [
   { label: "How I Work", href: "/how-i-work" },
   { label: "Writing", href: "/writing" },
   { label: "Fiction", href: "/fiction" },
+  { label: "Cheat Sheets", href: "/cheat-sheets" },
 ];
 
 export default function Navbar() {
@@ -34,12 +35,12 @@ export default function Navbar() {
           </a>
 
           {/* Desktop nav */}
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-5">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5">
             {navLinks.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
-                className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-accent dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
+                className="whitespace-nowrap text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-accent dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
               >
                 {label}
               </a>
@@ -48,7 +49,7 @@ export default function Navbar() {
               <Link
                 key={label}
                 href={href}
-                className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-accent dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
+                className="whitespace-nowrap text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-accent dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
               >
                 {label}
               </Link>
@@ -57,7 +58,7 @@ export default function Navbar() {
           </nav>
 
           {/* Mobile: toggle + hamburger */}
-          <div className="md:hidden flex items-center gap-3">
+          <div className="lg:hidden flex items-center gap-3">
             <ThemeToggle />
             <button
               className="p-2 rounded-lg text-neutral-600 dark:text-neutral-400 hover:text-accent hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -73,7 +74,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-line bg-paper">
+        <div className="lg:hidden border-t border-line bg-paper">
           <nav aria-label="Mobile navigation" className="site-container py-3 flex flex-col gap-1">
             {navLinks.map(({ label, href }) => (
               <a
