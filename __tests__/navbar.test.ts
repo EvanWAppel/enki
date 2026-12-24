@@ -7,4 +7,9 @@ describe("navbar", () => {
     const nav = readFileSync(join(__dirname, "..", "components", "layout", "Navbar.tsx"), "utf8");
     expect(nav).toContain('{ label: "Cheat Sheets", href: "/cheat-sheets" }');
   });
+
+  it("has an Interactives tab linking to /interactives", () => {
+    const nav = readFileSync(join(__dirname, "..", "components", "layout", "Navbar.tsx"), "utf8");
+    expect(nav).toContain('{ label: "Interactives", href: "/interactives" }');
+  });
 });

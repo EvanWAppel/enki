@@ -35,9 +35,10 @@ every pull request and push to `main`.
 | `/fiction`, `/fiction/[slug]` | `fiction/stories/`, `fiction/poetry/` |
 | `/how-i-work` | `data/howIWork.ts` |
 | `/resume/[slug]` | `data/resume.ts` (one variant per slug) |
+| `/interactives` | `data/interactives.ts` (ordered ids) + their cards in `data/projects.ts` |
 | `/cheat-sheets` | `data/cheatSheets.json` + `public/cheat-sheets/` (synced, see below) |
 
-Open Graph images for the home, projects, writing, how-I-work and cheat-sheets routes come from an opengraph-image file in each route folder (for example `app/projects/opengraph-image.tsx`), using
+Open Graph images for the home, projects, writing, how-I-work, interactives and cheat-sheets routes come from an opengraph-image file in each route folder (for example `app/projects/opengraph-image.tsx`), using
 `lib/ogCard.tsx`.
 
 ## Where the content lives
@@ -49,6 +50,8 @@ Open Graph images for the home, projects, writing, how-I-work and cheat-sheets r
   - `data/resume.ts`: the résumé variants served at `/resume/[slug]`.
   - `data/howIWork.ts`: copy for the how-I-work page.
   - `data/site.ts`: name, title, bio and contact links.
+  - `data/interactives.ts`: which project cards appear on `/interactives`, in order. A
+    card without a `live` link shows as coming soon.
 - `writing/essays/`: one Markdown file per essay. The title is the leading `# ` line;
   `lib/writing.ts` reads and renders it.
 - `fiction/`: short stories (`fiction/stories/`) and poems (`fiction/poetry/`) as
