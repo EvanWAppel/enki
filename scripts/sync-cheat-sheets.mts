@@ -141,7 +141,11 @@ export function buildManifest(
   return { source, groups, packages };
 }
 
-function sync(src: string, root: string): CheatSheetManifest {
+export function sync(src: string, root: string): CheatSheetManifest {
+  // The manifest records HEAD, so the files must be exactly what HEAD holds.
+  const dirty = execFileSync("git", ["-C", src, "status", "--porcelain"], { encoding: "utf8" }).trim();
+  if (dirty) throw new Error(`${src} has uncommitted changes; commit or stash them first:\n${dirty}`);
+
   const sheetsDir = path.join(src, "sheets");
   const htmlFiles = [
     ...fs.readdirSync(sheetsDir).filter((f) => f.endsWith(".html")),
@@ -151,21 +155,30 @@ function sync(src: string, root: string): CheatSheetManifest {
     .map((rel) => parseSheet(rel, fs.readFileSync(path.join(sheetsDir, rel), "utf8")))
     .filter((s): s is CheatSheetEdition => s !== null);
 
-  const out = path.join(root, "public", "cheat-sheets");
+  // Every PDF to copy, as [source, site URL]. Check them all before deleting anything,
+  // so a sheet without a rendered PDF leaves the current snapshot untouched.
+  const copies: [string, string][] = [
+    ...sheets.map((s): [string, string] => [path.join(src, "pdf", s.pdf.slice(URL_BASE.length + 1)), s.pdf]),
+    ...PACKAGES.map(({ file }): [string, string] => [
+      path.join(src, "pdf", "packages", file),
+      `${URL_BASE}/packages/${file}`,
+    ]),
+  ];
+  const missing = copies.filter(([from]) => !fs.existsSync(from)).map(([from]) => path.relative(src, from));
+  if (missing.length) {
+    throw new Error(`Missing PDFs in ${src} (run its build.sh and commit):\n${missing.join("\n")}`);
+  }
+
   // public/cheat-sheets/ is owned by this script; start clean so removed sheets drop out.
-  fs.rmSync(out, { recursive: true, force: true });
-  for (const s of sheets) {
-    const from = path.join(src, "pdf", s.pdf.slice(URL_BASE.length + 1));
-    const to = path.join(root, "public", s.pdf);
+  fs.rmSync(path.join(root, "public", "cheat-sheets"), { recursive: true, force: true });
+  for (const [from, url] of copies) {
+    const to = path.join(root, "public", url);
     fs.mkdirSync(path.dirname(to), { recursive: true });
     fs.copyFileSync(from, to);
   }
   const packages = PACKAGES.map(({ label, file }) => {
     const pdf = `${URL_BASE}/packages/${file}`;
-    const to = path.join(root, "public", pdf);
-    fs.mkdirSync(path.dirname(to), { recursive: true });
-    fs.copyFileSync(path.join(src, "pdf", "packages", file), to);
-    return { label, pdf, sizeBytes: fs.statSync(to).size };
+    return { label, pdf, sizeBytes: fs.statSync(path.join(root, "public", pdf)).size };
   });
 
   const commit = execFileSync("git", ["-C", src, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
@@ -179,15 +192,22 @@ function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const fromIdx = process.argv.indexOf("--from");
   let src: string;
+  let clone: string | undefined;
   if (fromIdx !== -1) {
-    src = path.resolve(process.argv[fromIdx + 1]);
+    const dir = process.argv[fromIdx + 1];
+    if (!dir) throw new Error("usage: sync-cheat-sheets.mts [--from <signal-sheets checkout>]");
+    src = path.resolve(dir);
   } else {
-    src = fs.mkdtempSync(path.join(os.tmpdir(), "signal-sheets-"));
+    clone = src = fs.mkdtempSync(path.join(os.tmpdir(), "signal-sheets-"));
     execFileSync("git", ["clone", "--quiet", "--depth", "1", `https://github.com/${REPO}.git`, src], { stdio: "inherit" });
   }
-  const m = sync(src, root);
-  const count = m.groups.reduce((n, g) => n + g.topics.reduce((k, t) => k + t.editions.length, 0), 0);
-  console.log(`Synced ${count} sheets and ${m.packages.length} packages from ${REPO}@${m.source.commit.slice(0, 7)}`);
+  try {
+    const m = sync(src, root);
+    const count = m.groups.reduce((n, g) => n + g.topics.reduce((k, t) => k + t.editions.length, 0), 0);
+    console.log(`Synced ${count} sheets and ${m.packages.length} packages from ${REPO}@${m.source.commit.slice(0, 7)}`);
+  } finally {
+    if (clone) fs.rmSync(clone, { recursive: true, force: true });
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();

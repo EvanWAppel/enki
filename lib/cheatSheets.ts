@@ -1,7 +1,7 @@
 import manifest from "@/data/cheatSheets.json";
 
 // The cheat sheets are the Signal Sheets one-pagers (EvanWAppel/signal-sheets).
-// scripts/sync-cheat-sheets.ts copies their PDFs into public/cheat-sheets/ and
+// scripts/sync-cheat-sheets.mts copies their PDFs into public/cheat-sheets/ and
 // writes data/cheatSheets.json; this module only reads that snapshot.
 
 export type CheatSheetGroupId = "core" | "two-pager" | "advanced";

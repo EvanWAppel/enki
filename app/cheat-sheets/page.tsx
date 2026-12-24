@@ -6,7 +6,7 @@ import { getCheatSheets, type CheatSheetTopic } from "@/lib/cheatSheets";
 export const metadata = {
   title: "Cheat Sheets",
   description:
-    "Printable one-pagers for data analysts on working with AI, Git, Python, SQL and more, each in a technical and an executive edition.",
+    "Printable sheets for data analysts on working with AI, Git, Python, SQL and more, most in a technical and an executive edition.",
 };
 
 const formatMb = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
@@ -40,6 +40,7 @@ function TopicCard({ topic }: { topic: CheatSheetTopic }) {
                   {e.pages === 2 && <span className="text-muted font-normal"> · two pages</span>}
                 </span>
                 <span className="block text-sm text-muted leading-relaxed">{e.headline}</span>
+                <span className="sr-only"> (PDF, opens in a new tab)</span>
               </span>
             </a>
           </li>
@@ -61,12 +62,12 @@ export default function CheatSheetsPage() {
             Cheat Sheets
           </h1>
           <p className="text-muted mb-8">
-            Printable one-pagers for data analysts, from my Signal Sheets
-            series. Each opens as a PDF sized for US Letter.
+            Printable one- and two-page sheets for data analysts, from my
+            Signal Sheets series. Each opens as a PDF sized for US Letter.
           </p>
 
-          <section aria-labelledby="packages" className="mb-14">
-            <h2 id="packages" className="text-sm font-semibold uppercase tracking-wide text-muted mb-3">
+          <section aria-labelledby="cs-packages" className="mb-14">
+            <h2 id="cs-packages" className="text-sm font-semibold uppercase tracking-wide text-muted mb-3">
               Download a full set
             </h2>
             <div className="flex flex-wrap gap-3">
@@ -79,6 +80,7 @@ export default function CheatSheetsPage() {
                 >
                   <Download size={16} aria-hidden="true" />
                   {p.label}
+                  <span className="sr-only"> (PDF download)</span>
                   <span className="text-muted font-normal">{formatMb(p.sizeBytes)}</span>
                 </a>
               ))}
@@ -86,8 +88,8 @@ export default function CheatSheetsPage() {
           </section>
 
           {groups.map((g) => (
-            <section key={g.id} aria-labelledby={g.id} className="mb-14">
-              <h2 id={g.id} className="text-xl font-semibold text-neutral-900 dark:text-white mb-1">
+            <section key={g.id} aria-labelledby={`cs-${g.id}`} className="mb-14">
+              <h2 id={`cs-${g.id}`} className="text-xl font-semibold text-neutral-900 dark:text-white mb-1">
                 {g.title}
               </h2>
               <p className="text-muted text-sm mb-6">{g.blurb}</p>

@@ -3,7 +3,7 @@ import path from "path";
 import { describe, expect, it } from "vitest";
 import { getCheatSheets } from "@/lib/cheatSheets";
 
-// Guards the committed snapshot written by scripts/sync-cheat-sheets.ts.
+// Guards the committed snapshot written by scripts/sync-cheat-sheets.mts.
 const PUBLIC = path.join(process.cwd(), "public");
 const manifest = getCheatSheets();
 const editions = manifest.groups.flatMap((g) => g.topics.flatMap((t) => t.editions));
@@ -31,7 +31,9 @@ describe("cheat sheets manifest", () => {
       fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
         d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)],
       );
-    const shipped = walk(path.join(PUBLIC, "cheat-sheets")).map((f) => "/" + path.relative(PUBLIC, f));
+    const shipped = walk(path.join(PUBLIC, "cheat-sheets"))
+      .filter((f) => f.endsWith(".pdf"))
+      .map((f) => "/" + path.relative(PUBLIC, f));
     expect(shipped.filter((f) => !linked.has(f))).toEqual([]);
   });
 

@@ -13,7 +13,7 @@ export default function Image() {
       badge: "Available for work",
       title: "Cheat Sheets",
       subtitle: `${siteConfig.name} — ${siteConfig.title}`,
-      tagline: "Printable one-pagers for data analysts on AI, Git, Python, SQL and more.",
+      tagline: "Printable sheets for data analysts on AI, Git, Python, SQL and more.",
     }),
     { ...size },
   );

@@ -1,5 +1,9 @@
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildManifest, parseSheet, readmeOrder } from "@/scripts/sync-cheat-sheets.mjs";
+import { buildManifest, parseSheet, readmeOrder, sync } from "@/scripts/sync-cheat-sheets.mjs";
 
 // Minimal sheets shaped like signal-sheets/sheets/*.html.
 const sheet = (title: string, kicker: string, h1?: string) =>
@@ -152,5 +156,55 @@ describe("buildManifest", () => {
     expect(m.groups.map((g) => g.id)).toEqual(["core"]);
     expect(m.source).toEqual({ repo: "r", commit: "abc" });
     expect(m.packages).toEqual(pkgs);
+  });
+});
+
+describe("sync", () => {
+  // A throwaway signal-sheets checkout and site root, with one sheet's PDF missing.
+  function fixture({ dirty = false } = {}) {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "cheat-sheets-test-"));
+    const src = path.join(tmp, "src");
+    const root = path.join(tmp, "root");
+    fs.mkdirSync(path.join(src, "sheets", "advanced"), { recursive: true });
+    fs.mkdirSync(path.join(src, "pdf", "packages"), { recursive: true });
+    fs.writeFileSync(path.join(src, "sheets", "git-technical.html"), gitTech);
+    fs.writeFileSync(path.join(src, "sheets", "git-executive.html"), gitExec);
+    fs.writeFileSync(path.join(src, "pdf", "git-technical.pdf"), "%PDF");
+    for (const f of ["signal-sheets-technical.pdf", "signal-sheets-executive.pdf", "signal-sheets-advanced.pdf"]) {
+      fs.writeFileSync(path.join(src, "pdf", "packages", f), "%PDF");
+    }
+    fs.writeFileSync(path.join(src, "README.md"), "");
+    const git = (...args: string[]) => execFileSync("git", ["-C", src, ...args], { stdio: "ignore" });
+    git("init", "-q");
+    git("add", ".");
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x");
+    if (dirty) fs.writeFileSync(path.join(src, "README.md"), "edited");
+    fs.mkdirSync(path.join(root, "public", "cheat-sheets"), { recursive: true });
+    fs.mkdirSync(path.join(root, "data"));
+    fs.writeFileSync(path.join(root, "public", "cheat-sheets", "old.pdf"), "%PDF");
+    return { src, root };
+  }
+
+  it("fails before touching the site when a sheet's PDF is missing", () => {
+    const { src, root } = fixture();
+    expect(() => sync(src, root)).toThrow(/git-executive\.pdf/);
+    expect(fs.existsSync(path.join(root, "public", "cheat-sheets", "old.pdf"))).toBe(true);
+    expect(fs.existsSync(path.join(root, "data", "cheatSheets.json"))).toBe(false);
+  });
+
+  it("replaces the old snapshot once every PDF is present", () => {
+    const { src, root } = fixture();
+    fs.writeFileSync(path.join(src, "pdf", "git-executive.pdf"), "%PDF");
+    execFileSync("git", ["-C", src, "add", "."]);
+    execFileSync("git", ["-C", src, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "y"]);
+    const m = sync(src, root);
+    expect(m.groups[0].topics[0].editions).toHaveLength(2);
+    expect(fs.existsSync(path.join(root, "public", "cheat-sheets", "old.pdf"))).toBe(false);
+    expect(fs.existsSync(path.join(root, "public", "cheat-sheets", "git-executive.pdf"))).toBe(true);
+  });
+
+  it("refuses a checkout with uncommitted changes, so the recorded commit matches the content", () => {
+    const { src, root } = fixture({ dirty: true });
+    expect(() => sync(src, root)).toThrow(/uncommitted/);
   });
 });
