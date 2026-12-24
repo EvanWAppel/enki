@@ -226,4 +226,16 @@ describe("projects data", () => {
     for (const k of ["proves", "detail", "honestNote", "method"] as const) expect(p?.[k], k).toBeTruthy();
     expect(JSON.stringify(p), "house style is em-dash-free").not.toMatch(/\u2014|—/);
   });
+
+  it("lists interior-design as a shipped public project with its screenshot", () => {
+    const p = projects.find((x) => x.id === "interior-design");
+    expect(p, "interior-design card is missing").toBeTruthy();
+    expect(p?.live).toBe("https://interior-design.evanappel.me/");
+    expect(p?.github).toBe("https://github.com/EvanWAppel/interior-design");
+    expect(p?.wip).toBeFalsy();
+    expect(p?.screenshot).toBe("/assets/screenshots/interior-design.png");
+    expect(existsSync(`public${p?.screenshot}`), "screenshot file exists").toBe(true);
+    for (const k of ["proves", "detail", "honestNote", "method"] as const) expect(p?.[k], k).toBeTruthy();
+    expect(JSON.stringify(p), "house style is em-dash-free").not.toMatch(/\u2014|—/);
+  });
 });
