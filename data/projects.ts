@@ -1,7 +1,8 @@
 import type { Project } from "@/types";
 
-// Order: employer-facing apps first (ragnarok, daltrey, homestar), then the
-// geography explorers, then the rest, with games last. `showcase` sets the lead
+// Showcase: Evan's homepage three (mondaugen, elvis, reactor-sim), then the
+// employer-facing apps (ragnarok, daltrey, homestar), the geography explorers,
+// then the rest, with games last. `showcase` sets the lead
 // set's order; array order sets "More projects". Copy follows Evan's house style:
 // em-dash-free.
 export const projects: Project[] = [
@@ -22,7 +23,7 @@ export const projects: Project[] = [
       "What is real: milestones M0 through M11 are merged (one backlog item open, and a split into three apps is planned), with per-user logins, a Postgres deployment, and the public demo. Where it stops: every customer, send, and CRM org is simulated, and the language-model features run on a deterministic stand-in in deployment until a security review clears real model calls. It is a working tool, and the repo is private.",
     roleTags: ["Full-Stack", "Analytics Engineering"],
     featured: true,
-    showcase: 1,
+    showcase: 4,
     screenshot: "/assets/screenshots/ragnarok.png",
   },
   {
@@ -42,7 +43,7 @@ export const projects: Project[] = [
       "What is real: ingest, scoring, and clustering ran in production, producing 2,739 assessments and 14 clusters, 7 of them spanning more than one jurisdiction. Where it stopped: the later phases (briefs, outreach drafts, prototypes) were never built, and the project was archived on 2026-11-01. Jim Riley contributed the market research, and the repo is private.",
     roleTags: ["AI Engineering", "Data Engineering"],
     featured: true,
-    showcase: 2,
+    showcase: 5,
     screenshot: "/assets/screenshots/daltrey.png",
   },
   {
@@ -62,7 +63,7 @@ export const projects: Project[] = [
       "What is real: all four signal families score on real public data, with drive-time trade areas, six business profiles, a weight-sensitivity analysis, and the demo deployed. Where it stops: rent is left out because there is no free feed, zoning covers Clark County and the City of Las Vegas only, and orthodontist competitor counts are a floor because OpenStreetMap tagging is incomplete. The repo is private.",
     roleTags: ["Analytics Engineering", "Data Engineering"],
     featured: true,
-    showcase: 3,
+    showcase: 6,
     screenshot: "/assets/screenshots/homestar.png",
   },
   {
@@ -84,7 +85,7 @@ export const projects: Project[] = [
       "What is real: the data is my own driving record going back to 2018, and every chart is drawn from it. Where it is narrow: it is one car and one driver by design, a personal journal rather than a general fuel-tracking product.",
     roleTags: ["Data Engineering"],
     featured: true,
-    showcase: 12,
+    showcase: 13,
     screenshot: "/assets/screenshots/guzzolene.gif",
     logo: "/assets/logos/projects/guzzolene.svg",
   },
@@ -106,7 +107,7 @@ export const projects: Project[] = [
       "What is real: the site is live, the content is genuinely data-driven, and the component and data tests run in CI. Where it is modest: it is a personal site, so the scope is my own material rather than a general-purpose CMS.",
     roleTags: ["Full-Stack"],
     featured: true,
-    showcase: 14,
+    showcase: 15,
     screenshot: "/assets/screenshots/portfolio.gif",
     logo: "/assets/logos/projects/enki.svg",
   },
@@ -128,7 +129,7 @@ export const projects: Project[] = [
       "What is real: the OAuth integration, the weekly snapshots, and the live dashboard run on my own listening data. Where I was learning: it is single-user by design, built for one account rather than hardened for many.",
     roleTags: ["Full-Stack", "Forward Deployed"],
     featured: true,
-    showcase: 9,
+    showcase: 10,
     screenshot: "/assets/screenshots/mccoy.gif",
     logo: "/assets/logos/projects/mccoy.png",
   },
@@ -150,7 +151,7 @@ export const projects: Project[] = [
       "What is real: it runs on my own multi-source health data, and the charts, streaks, and records are live. Where I was learning: it is single-user by design, built for my own tracking rather than hardened for many accounts.",
     roleTags: ["Full-Stack"],
     featured: true,
-    showcase: 13,
+    showcase: 14,
     screenshot: "/assets/screenshots/olympic.gif",
     logo: "/assets/logos/projects/olympic.png",
   },
@@ -172,7 +173,7 @@ export const projects: Project[] = [
       "What is real: the pipeline runs, every model is tested, and the app is live. Where I was learning: this is portfolio work built to practice dbt patterns, not a system with production traffic behind it.",
     roleTags: ["Analytics Engineering", "Data Engineering"],
     featured: true,
-    showcase: 7,
+    showcase: 2,
     screenshot: "/assets/screenshots/elvis.gif",
     logo: "/assets/logos/projects/elvis.svg",
   },
@@ -194,7 +195,7 @@ export const projects: Project[] = [
       "What is real: the build is reproducible, and the config isolation actually holds, which is the point I was testing. Where I was learning: it reuses the Elvis pattern deliberately, so the novelty is in the portability, not a from-scratch design.",
     roleTags: ["Analytics Engineering", "Forward Deployed"],
     featured: true,
-    showcase: 5,
+    showcase: 8,
     screenshot: "/assets/screenshots/groening.gif",
     // No graphical logo in repo yet; the card leads with the screenshot.
   },
@@ -216,7 +217,7 @@ export const projects: Project[] = [
       "What is real: both ingestion paths work, and the warehouse is modeled and tested. Where I was learning: it is a portfolio build, so the emphasis is on covering the ingestion patterns cleanly rather than on scale.",
     roleTags: ["Analytics Engineering", "Data Engineering"],
     featured: true,
-    showcase: 4,
+    showcase: 7,
     screenshot: "/assets/screenshots/robbins.gif",
     // No graphical logo in repo yet; the card leads with the screenshot.
   },
@@ -238,7 +239,7 @@ export const projects: Project[] = [
       "What is real: the provenance model, the vote logic, and the tests, built with TDD against recorded API payloads plus legal-shape and provenance checks in CI. Where I was learning: the subject is deliberately low-stakes so I could focus on the data-modeling and testing ideas.",
     roleTags: ["Data Engineering", "Developer Advocacy"],
     featured: true,
-    showcase: 10,
+    showcase: 11,
     screenshot: "/assets/screenshots/spooky.gif",
     logo: "/assets/logos/projects/spooky.svg",
   },
@@ -260,7 +261,7 @@ export const projects: Project[] = [
       "What is real: the audio tools work in the browser, and the logic is tested first in pytest and Node. Where I was learning: it is a personal tool built for how I practice, so it favors my own workflow over general-purpose polish.",
     roleTags: ["Full-Stack", "Developer Advocacy"],
     featured: true,
-    showcase: 11,
+    showcase: 12,
     screenshot: "/assets/screenshots/benten.gif",
     // No graphical logo in repo yet; the card leads with the screenshot.
   },
@@ -281,7 +282,7 @@ export const projects: Project[] = [
       "What is real: the planner, lunches, coffee journal, grocery lists, and phone interface are live behind Google sign-in, with a public demo on sample data. Still open: an Instacart integration is only a local spike, and a known pantry-matching bug (garlic cloves matching the spice cloves) is recorded as a failing test until the fix is decided. The repo is private.",
     roleTags: ["Full-Stack"],
     featured: true,
-    showcase: 15,
+    showcase: 16,
     screenshot: "/assets/screenshots/bourdain.png",
   },
   {
@@ -301,7 +302,7 @@ export const projects: Project[] = [
       "What is real: the web app, phone install, Mac app, command-line tool, and machine API are built and deployed, backed by over 400 tests. Still open: sign-in is a shared password, with Cloudflare Access planned, and a finished redesign is waiting on visual sign-off. The repo is private.",
     roleTags: ["Full-Stack"],
     featured: true,
-    showcase: 16,
+    showcase: 17,
     screenshot: "/assets/screenshots/todo-dashboard.png",
   },
   {
@@ -323,7 +324,7 @@ export const projects: Project[] = [
       "What is real: v1 is shipped and played, with magic-link auth, the Postgres-backed game state, dictionary validation, and turn notifications all live. Where I was learning: it is invite-only by design and started as a single shared game, with concurrent games and wider invites the next step.",
     roleTags: ["Full-Stack"],
     featured: true,
-    showcase: 17,
+    showcase: 18,
     screenshot: "/assets/screenshots/wordly.gif",
     logo: "/assets/logos/projects/wordly.svg",
   },
@@ -353,7 +354,7 @@ export const projects: Project[] = [
       "What is real: the forecast, geocoding, animated radar, favorites, and offline fallback all run live off keyless public APIs, with a unit and Playwright suite green in CI. It began as an ad-free reproduction of Weather Underground's two best features, then was reframed as a personal weather app. The scope stays deliberately those two features, done well.",
     roleTags: ["Full-Stack"],
     featured: true,
-    showcase: 8,
+    showcase: 1,
     screenshot: "/assets/screenshots/mondaugen.gif",
     logo: "/assets/logos/projects/mondaugen.svg",
   },
@@ -384,7 +385,7 @@ export const projects: Project[] = [
       "What is real: the 5e rules engine, the async SQLAlchemy and Postgres data layer, Clerk auth, and the AI stand-in slice (structured tool-calling, the guardrail refusal layer, and the eval harness) all exist and are covered by a real test suite. The screenshot is the actual offline demo, which runs on a scripted reasoner with no API key so the flow is reproducible; the live-model path exists behind an env-gated test. Where I am still building: the real-time multiplayer table is written but not yet deployed, so the only public link is the guest demo sandbox (AI off, reset daily), and the absent-player flow that hands live control to the AI mid-session is the next milestone.",
     roleTags: ["AI Engineering", "Full-Stack"],
     featured: true,
-    showcase: 18,
+    showcase: 19,
     screenshot: "/assets/screenshots/boor.gif",
   },
   {
@@ -405,7 +406,7 @@ export const projects: Project[] = [
       "What is real: the ingestion patterns, the dbt models, and the live app all run on Railway. Where I was learning: it deliberately reuses the Elvis architecture, so the work is in the sourcing and the city-scoping, not a from-scratch design.",
     roleTags: ["Analytics Engineering", "Data Engineering"],
     featured: true,
-    showcase: 6,
+    showcase: 9,
     screenshot: "/assets/screenshots/gregan.gif",
     // No graphical logo in repo yet; the card leads with the screenshot.
   },
@@ -445,7 +446,77 @@ export const projects: Project[] = [
     honestNote:
       "What is real: five plants, each with a replay, a take-over point, three alternate actions, and design fixes, in plain JavaScript with no build step, plus tests that pin each model's behavior, such as Chernobyl's explosion arriving seconds after the shutdown button. Where it stops: these are simplified teaching models tuned to match the record, so agreeing with history is by construction rather than prediction, and the page says plainly not to use them for engineering. A smoke test boots the whole page against a stand-in DOM, but nothing yet runs it in a real browser. It began as a Claude artifact before moving into its own public repo.",
     featured: true,
+    roleTags: ["Full-Stack", "Developer Advocacy"],
+    showcase: 3,
     screenshot: "/assets/screenshots/reactor-sim.png",
+  },
+  {
+    id: "power-mix",
+    title: "Power Mix: Rebalancing America's Electricity",
+    description:
+      "An interactive radar chart of 2025 US electricity generation. Pull a source like coal or gas in, push wind, solar or nuclear out, and watch total power, the yearly running cost, the bill to build the replacements, and the land they take change as you go, every figure cited to EIA, Lazard, PJM and other public sources.",
+    tech: ["JavaScript", "ES Modules", "SVG", "Vitest", "jsdom", "Cloudflare Workers"],
+    github: "https://github.com/EvanWAppel/power-mix",
+    live: "https://power-mix.evanappel.me/",
+    method:
+      "Began as a single-file Claude artifact, then went through the ROCRLL loop with Claude Code: a golden test froze the original's behavior before any refactoring, the code was split into tested modules against it, and every merge got an adversarial review.",
+    proves:
+      "Taking a working prototype to a maintainable, cited production site without changing a number, by pinning its behavior in tests before touching the code.",
+    detail:
+      "Power Mix works like a mixing board for the national grid. Each of eight sources is a fader on a radar chart, set to its share of the 4,425 TWh the US generated in 2025. Pull one toward the center and its plants close: power and running cost fall. Push another outward to fill the gap and the page prices the build, from new plants and grid hookups to the batteries needed when the replacement is less dependable at peak demand. It also tracks the land each mix takes, compared with the size of US states, and how far each source can grow before it runs out of suitable sites or fuel. A guide to the eight plant types covers how each one works, its environmental record, its economics, and how it could improve. The page began as a single-file Claude artifact. To make it maintainable without changing what it shows, a test harness first froze the original: it replays 41 user journeys (presets, drags, keyboard input, undo, saved state) and compares everything rendered, including focus and control state, against the frozen copy. Only then was the code split into plain ES modules, with the cost model pure and unit-tested, served by Cloudflare as static files under a strict content security policy.",
+    honestNote:
+      "What is real: every figure comes from a cited public source, and all of them are listed in a review file for checking against those sources by hand. Where it stops: it is a teaching model, not a grid simulation. Costs are averages and midpoints, fuel stays at 2025 prices, it does not model hour-by-hour supply or new transmission lines, and each source's reliability at peak demand is a single rating.",
+    roleTags: ["Full-Stack", "Developer Advocacy"],
+    featured: true,
+    screenshot: "/assets/screenshots/power-mix.png",
+  },
+  {
+    id: "fill-lake-mead",
+    title: "Fill Lake Mead: Three Ways to Refill a Reservoir",
+    description:
+      "A what-if simulator that refills Lake Mead from about 7.1 to 26.12 million acre-feet three ways: rain on Las Vegas or across the Colorado River basin, a pipeline of desalinated Pacific water, or historic American floods borrowed between any two dates. Each shows rough costs and consequences, from terrain-simulated flood depths on public elevation data to a pipeline's emissions and land use.",
+    tech: ["JavaScript", "ES Modules", "node:test", "ESLint", "Cloudflare Workers"],
+    github: "https://github.com/EvanWAppel/fill-lake-mead",
+    live: "https://fill-lake-mead.evanappel.me/",
+    method:
+      "Began as a Claude artifact, then shipped through the ROCRLL loop with Claude Code: a golden-master test recorded from the original inline code before the model math moved into its own module, with ESLint and type-checked JavaScript around it.",
+    featured: true,
+  },
+  {
+    id: "movie-money",
+    title: "Movie Money: How Movies Get Paid For",
+    description:
+      "An interactive explainer on film finance: Terminator 3's money flow, four leaked budgets, Sahara's receipt, tax credits, the blockbuster box-office waterfall, and an indie-film recoupment calculator.",
+    tech: ["HTML", "JavaScript", "pytest", "Cloudflare Workers"],
+    github: "https://github.com/EvanWAppel/movie-money",
+    live: "https://movie-money.evanappel.me/",
+    method:
+      "Began as a Claude artifact and shipped as-is through the ROCRLL loop with Claude Code, with an offline pytest suite that checks the page's structure, holds external assets to an allowlist, and confirms every budget and the box-office waterfall add up to their stated totals.",
+    featured: true,
+  },
+  {
+    id: "superfund",
+    title: "Superfund: Western Cleanup Sites, Mapped",
+    description:
+      "An interactive map of the 220 Superfund National Priorities List sites in California, Idaho, Nevada, Oregon and Washington. Filter by state, status, site type, contaminant, owner or free text, then open a site to read its history, hazard score, contaminants and dates, and how the program works and who pays for it.",
+    tech: ["JavaScript", "D3", "TopoJSON", "Cloudflare"],
+    github: "https://github.com/EvanWAppel/superfund",
+    live: "https://superfund.evanappel.me/",
+    method:
+      "Began as a Claude artifact. The live page is that original. A TypeScript port is underway on branches through the ROCRLL loop with Claude Code, with the original as the test oracle: a jsdom harness will record what it shows across fixed scenarios, and the rebuild will have to match.",
+    featured: true,
+  },
+  {
+    id: "interior-design",
+    title: "Interior Styles: A Field Guide",
+    description:
+      "A field guide to eighteen decorating styles, led by the 1990s Global Village look, with an SVG bedroom sketch, a palette and the telltale features of each, plus a timeline of the styles.",
+    tech: ["TypeScript", "SVG", "Vite", "Vitest", "Cloudflare Workers"],
+    github: "https://github.com/EvanWAppel/interior-design",
+    live: "https://interior-design.evanappel.me/",
+    method:
+      "Began as a Claude artifact and was ported to strict TypeScript through the ROCRLL loop with Claude Code, with a golden test that holds the built page to exactly what the original rendered and a content review listing every date, name and link for a human to check.",
+    featured: true,
   },
   {
     id: "roodle",
@@ -465,13 +536,46 @@ export const projects: Project[] = [
       "What is real: the core game is live and playable, with magic-link auth, the Postgres-backed game state, canvas capture, and drawing replay all working. Where I am still building: it is invite-only by design and a visual redesign is in progress, so the look will keep changing.",
     roleTags: ["Full-Stack"],
     featured: true,
-    showcase: 19,
+    showcase: 20,
     screenshot: "/assets/screenshots/roodle.gif",
   },
   // --- Work in progress ---------------------------------------------------
   // Specs written and scaffolding up, but not yet shippable. These render in
   // the /projects Work-in-progress section and are kept off the homepage
   // carousel. No live/demo links until they actually ship.
+  {
+    id: "federal-budget",
+    title: "Federal Budget: Balance It Yourself",
+    description:
+      "An interactive page that asks what it would take to balance the federal budget. It opens on fiscal 2026 actuals, $7.40 trillion spent and $5.40 trillion collected, and hands the reader the levers: tax rates, Social Security and Medicare reforms scored by CBO, cuts to every other program, and the interest rate on the debt.",
+    tech: ["TypeScript", "Vite", "Vitest", "jsdom", "Cloudflare Workers"],
+    github: "https://github.com/EvanWAppel/federal-budget",
+    method:
+      "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code: the original page is the test oracle, driven through fixed scenarios, and the new build must reproduce every number and string it shows.",
+    wip: true,
+  },
+  {
+    id: "consumer-credit",
+    title: "Consumer Credit: What a Loan Really Costs",
+    description:
+      "A simulator of six kinds of US consumer credit, from credit cards to pay-in-4 and payday loans. Set the amount, credit score, rate and repayment, see what the borrower pays in total next to what the issuer earns after its own costs, and drag a pointer along the timeline to see what default does to both sides.",
+    tech: ["TypeScript", "Vite", "Vitest", "jsdom"],
+    github: "https://github.com/EvanWAppel/consumer-credit",
+    method:
+      "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code, with the original page as the test oracle and the loan model and IRR solver planned as pure, unit-tested modules.",
+    wip: true,
+  },
+  {
+    id: "traffic-jam",
+    title: "Traffic Jam: How Jams Start",
+    description:
+      "An animated explainer on why traffic jams when nothing is in the way. Pick one of six scenarios (phantom jam, on-ramp, closed lane, crash, rubbernecking, red light), watch simulated cars from above over a space-time trail of every car, tap a car to make it brake, and switch on each scenario's fix.",
+    tech: ["TypeScript", "Canvas", "Vite", "Vitest"],
+    github: "https://github.com/EvanWAppel/traffic-jam",
+    method:
+      "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code: a seeded random source will drive the original simulation, and the port will have to reproduce every car's state step by step.",
+    wip: true,
+  },
   {
     id: "niu_ma",
     title: "niu_ma: Chinese-Standard Mahjong",

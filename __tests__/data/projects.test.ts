@@ -135,16 +135,18 @@ describe("projects data", () => {
     const ranked = projects
       .filter((p) => p.showcase != null)
       .sort((a, b) => (a.showcase ?? 0) - (b.showcase ?? 0));
-    // Employer-facing apps lead, then the geography explorers, games last.
+    // Evan's homepage three lead, then the employer-facing apps, then the
+    // geography explorers, games last.
     expect(ranked.map((p) => p.id)).toEqual([
+      "mondaugen",
+      "elvis",
+      "reactor-sim",
       "ragnarok",
       "daltrey",
       "homestar",
       "robbins",
       "groening",
       "gregan",
-      "elvis",
-      "mondaugen",
       "mccoy",
       "spooky",
       "benten",
@@ -225,5 +227,37 @@ describe("projects data", () => {
     expect(existsSync(`public${p?.screenshot}`), "screenshot file exists").toBe(true);
     for (const k of ["proves", "detail", "honestNote", "method"] as const) expect(p?.[k], k).toBeTruthy();
     expect(JSON.stringify(p), "house style is em-dash-free").not.toMatch(/\u2014|—/);
+  });
+  it("lists power-mix (the US power mix explorer) with a detail page and screenshot", () => {
+    const pm = projects.find((p) => p.id === "power-mix");
+    expect(pm, "power-mix project is missing").toBeTruthy();
+    expect(pm?.title).toMatch(/^Power Mix:/);
+    expect(pm?.live).toBe("https://power-mix.evanappel.me/");
+    expect(pm?.github).toBe("https://github.com/EvanWAppel/power-mix");
+    expect(pm?.screenshot).toBe("/assets/screenshots/power-mix.png");
+    expect(existsSync(`public${pm?.screenshot}`), "screenshot file exists").toBe(true);
+    expect(pm?.detail, "power-mix needs a detail page").toBeTruthy();
+    expect(pm?.proves, "power-mix needs a proves line").toBeTruthy();
+  });
+
+  it("carries a card for each interactive, linked to its public repo", () => {
+    const live = ["fill-lake-mead", "movie-money", "superfund", "interior-design"];
+    const comingSoon = ["federal-budget", "consumer-credit", "traffic-jam"];
+    for (const id of [...live, ...comingSoon]) {
+      const p = projects.find((x) => x.id === id);
+      expect(p, `${id} card is missing`).toBeTruthy();
+      expect(p?.github).toBe(`https://github.com/EvanWAppel/${id}`);
+    }
+    for (const id of live) {
+      const p = projects.find((x) => x.id === id);
+      expect(p?.live, id).toBe(`https://${id}.evanappel.me/`);
+      expect(p?.wip, id).toBeFalsy();
+    }
+    // Not deployed yet: work in progress, with no live link until they ship.
+    for (const id of comingSoon) {
+      const p = projects.find((x) => x.id === id);
+      expect(p?.wip, id).toBe(true);
+      expect(p?.live, id).toBeUndefined();
+    }
   });
 });

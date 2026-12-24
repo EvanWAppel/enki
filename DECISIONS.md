@@ -119,3 +119,28 @@ PDF viewer; tightening nav gaps to stay at `md` (too close to call without a bro
 snapshot keeps the build offline-safe and makes every content change reviewable. The
 cost is about 22 MB of PDFs in the repo per sync. Evan chose scope, format, sync and label
 on 2026-12-24. The nav breakpoint change is pending his confirmation.
+
+## 2026-12-24 — Interactives tab; mondaugen, Elvis and reactor-sim lead the homepage
+
+**Context.** Evan built nine infographic sites from Claude artifacts (fill-lake-mead,
+power-mix, federal-budget, reactor-sim, movie-money, superfund, consumer-credit,
+traffic-jam, interior-design) and wanted a tab for them. He also wanted mondaugen, Elvis
+and reactor-sim on the homepage. Six of the nine are live at `<id>.evanappel.me`.
+federal-budget, consumer-credit and traffic-jam are not deployed yet.
+
+**Chosen.** An `/interactives` tab (label "Interactives") listing all nine in Evan's order
+from `data/interactives.ts`. Each one is also a `/projects` card, and draft PR #92's Power
+Mix card is folded in. The three that aren't deployed show "Coming soon" and sit in Work in
+progress with no live link until they ship. Showcase ranks 1–3 go to mondaugen, Elvis and
+reactor-sim, and ragnarok, daltrey and homestar shift to 4–6, with everything else keeping
+its relative order. reactor-sim gets the role tags "Full-Stack" and "Developer Advocacy",
+the same as its sibling, Power Mix.
+
+**Rejected.** Leaving the three undeployed sites off the tab; linking their claude.ai
+artifacts (that would mean publishing them); a tab-only listing with no project cards;
+swapping ranks instead of shifting them.
+
+**Why.** This reverses the 2026-11-21 decision that employer-facing work leads the
+showcase: Evan now wants the homepage to lead with these three. Coming-soon cards keep the
+tab complete without inventing links. Evan chose label, scope, ordering and the
+both-places listing, and confirmed the reactor-sim role tags, on 2026-12-24.
