@@ -5,10 +5,16 @@ import type { Project } from "@/types";
 // Source and detail links live on the project's /projects card instead.
 export default function InteractiveCard({ project }: { project: Project }) {
   const [name, subtitle] = project.title.split(": ");
+  // Name the link by its title, not the whole card's text; the summary describes it.
+  const ids = {
+    title: `interactive-${project.id}-title`,
+    desc: `interactive-${project.id}-desc`,
+    newTab: `interactive-${project.id}-newtab`,
+  };
   const body = (
     <>
       <div className="flex items-start justify-between gap-3">
-        <h2 className="font-semibold text-neutral-900 dark:text-white leading-snug group-hover:text-accent transition-colors">
+        <h2 id={ids.title} className="font-semibold text-neutral-900 dark:text-white leading-snug group-hover:text-accent transition-colors">
           {name}
           {subtitle && <span className="block text-sm font-normal text-muted">{subtitle}</span>}
         </h2>
@@ -20,7 +26,7 @@ export default function InteractiveCard({ project }: { project: Project }) {
           </span>
         )}
       </div>
-      <p className="text-sm text-muted leading-relaxed">{project.description}</p>
+      <p id={ids.desc} className="text-sm text-muted leading-relaxed">{project.description}</p>
     </>
   );
   const card = "rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 p-5 flex flex-col gap-3";
@@ -31,10 +37,12 @@ export default function InteractiveCard({ project }: { project: Project }) {
       href={project.live}
       target="_blank"
       rel="noopener noreferrer"
+      aria-labelledby={`${ids.title} ${ids.newTab}`}
+      aria-describedby={ids.desc}
       className={`group ${card} hover:border-accent hover:shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
     >
       {body}
-      <span className="sr-only">(opens in a new tab)</span>
+      <span id={ids.newTab} className="sr-only">(opens in a new tab)</span>
     </a>
   );
 }
