@@ -19,6 +19,7 @@ npm test          # Vitest data + lib tests (run once)
 npm run test:watch
 npm run typecheck # tsc --noEmit
 npm run build     # production build
+npm run sync:cheat-sheets  # re-snapshot the cheat sheets from signal-sheets
 ```
 
 CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm test` and `npm run typecheck` on
@@ -34,8 +35,9 @@ every pull request and push to `main`.
 | `/fiction`, `/fiction/[slug]` | `fiction/stories/`, `fiction/poetry/` |
 | `/how-i-work` | `data/howIWork.ts` |
 | `/resume/[slug]` | `data/resume.ts` (one variant per slug) |
+| `/cheat-sheets` | `data/cheatSheets.json` + `public/cheat-sheets/` (synced, see below) |
 
-Open Graph images for the home, projects, writing and how-I-work routes come from an opengraph-image file in each route folder (for example `app/projects/opengraph-image.tsx`), using
+Open Graph images for the home, projects, writing, how-I-work and cheat-sheets routes come from an opengraph-image file in each route folder (for example `app/projects/opengraph-image.tsx`), using
 `lib/ogCard.tsx`.
 
 ## Where the content lives
@@ -57,6 +59,17 @@ Open Graph images for the home, projects, writing and how-I-work routes come fro
 - `public/`: also the résumé PDFs (`public/resume.pdf`, `public/resumes/`), the headshot
   and the essay images (`public/writing-images/`).
 - `components/`: layout, homepage sections and UI pieces.
+
+### Cheat sheets
+
+The cheat sheets are the Signal Sheets one-pagers from the
+[signal-sheets](https://github.com/EvanWAppel/signal-sheets) repo. They are a snapshot,
+not a live link: `scripts/sync-cheat-sheets.mts` clones that repo, copies each sheet's PDF
+and the three package PDFs into `public/cheat-sheets/`, and writes `data/cheatSheets.json`
+(topic, edition and headline per sheet, plus the source commit). Do not edit either by
+hand. To pick up new or changed sheets, run signal-sheets' `build.sh` and push there, then
+run `npm run sync:cheat-sheets` here and open a PR. Pass `-- --from <dir>` to sync from a
+local checkout instead.
 
 ## Content rules (enforced by the tests in `__tests__/`)
 
