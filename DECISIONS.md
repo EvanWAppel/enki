@@ -143,4 +143,4 @@ swapping ranks instead of shifting them.
 **Why.** This reverses the 2026-11-21 decision that employer-facing work leads the
 showcase: Evan now wants the homepage to lead with these three. Coming-soon cards keep the
 tab complete without inventing links. Evan chose label, scope, ordering and the
-both-places listing on 2026-12-24. The reactor-sim role tags are pending his confirmation.
+both-places listing, and confirmed the reactor-sim role tags, on 2026-12-24.
