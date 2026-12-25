@@ -122,6 +122,20 @@ describe("buildManifest", () => {
     expect(git.editions.map((e) => e.edition)).toEqual(["Technical", "Executive"]);
   });
 
+  it("keeps a one-page executive with its two-page technical edition under two-pagers", () => {
+    const regexExec = parseSheet(
+      "regex-executive.html",
+      sheet("Regex — Executive edition", "<b>Executive</b><span>Signal Sheets · Regex for analysts</span>", "r"),
+    )!;
+    const m = buildManifest([regexExec, sheets[2]], [], { repo: "r", commit: "c" }, []);
+    expect(m.groups.map((g) => g.id)).toEqual(["two-pager"]);
+    const regex = m.groups[0].topics[0];
+    expect(regex.editions.map((e) => [e.edition, e.pages, e.group])).toEqual([
+      ["Technical", 2, "two-pager"],
+      ["Executive", 1, "two-pager"],
+    ]);
+  });
+
   it("names a topic after its technical edition", () => {
     const aws = [
       parseSheet(

@@ -119,3 +119,24 @@ PDF viewer; tightening nav gaps to stay at `md` (too close to call without a bro
 snapshot keeps the build offline-safe and makes every content change reviewable. The
 cost is about 22 MB of PDFs in the repo per sync. Evan chose scope, format, sync and label
 on 2026-12-24. The nav breakpoint change is pending his confirmation.
+
+## 2026-12-24 — Cheat sheets: a daily Action opens the sync PR
+
+**Context.** Evan wanted new signal sheets to reach the site without anyone remembering to
+run `npm run sync:cheat-sheets`.
+
+**Chosen.** `.github/workflows/sync-cheat-sheets.yml` runs daily and on demand. It syncs,
+skips the run when no sheet changed (a signal-sheets commit that only edits its README just
+moves the recorded commit), runs the tests and typecheck, and force-pushes
+`bot/sync-cheat-sheets` with one open PR. Evan merges; that deploys. The sync now files a
+topic under one group, so a one-page executive stays with its two-page technical edition.
+
+**Rejected.** Auto-merging the sync (nothing deploys without Evan's approval); a
+push-triggered `repository_dispatch` from signal-sheets (needs a personal access token stored
+in that repo, for at most a day saved); a process rule alone (it's the step that gets
+forgotten).
+
+**Why.** No new secrets, and every content change stays a reviewable PR. The cost is up to a
+day's lag, or one `gh workflow run`. PRs opened with `GITHUB_TOKEN` don't trigger `ci.yml`,
+so the workflow runs the checks itself. It needs the repo setting that lets Actions create
+PRs. Evan chose the PR-opening Action on 2026-12-24; this entry awaits his confirmation.
