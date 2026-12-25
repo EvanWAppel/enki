@@ -17,6 +17,7 @@ const externalLinks = [
   { label: "How I Work", href: "/how-i-work" },
   { label: "Writing", href: "/writing" },
   { label: "Fiction", href: "/fiction" },
+  { label: "Interactives", href: "/interactives" },
   { label: "Cheat Sheets", href: "/cheat-sheets" },
 ];
 
