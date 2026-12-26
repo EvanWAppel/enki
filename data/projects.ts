@@ -555,6 +555,24 @@ export const projects: Project[] = [
     wip: true,
   },
   {
+    id: "traffic-jam",
+    title: "Traffic Jam: How Jams Start",
+    description:
+      "An animated explainer of why traffic jams with nothing in the way. Pick one of six scenarios (a phantom jam, an on-ramp, a closed lane, a crash, rubbernecking, a red light), watch simulated cars on a road seen from above with a scrolling trail of every car's last 90 seconds, tap a car to make it brake, and switch on the fix.",
+    tech: ["TypeScript", "Vite", "Canvas", "Vitest", "jsdom", "Cloudflare Workers"],
+    github: "https://github.com/EvanWAppel/traffic-jam",
+    live: "https://traffic-jam.evanappel.me/",
+    method:
+      "Began as a single-file Claude artifact, then ported to TypeScript through the ROCRLL loop with Claude Code: the original page is the test oracle, run side by side with the port, and every merge got an adversarial review.",
+    proves:
+      "Porting a stochastic, canvas-drawn simulation to a typed codebase and proving it unchanged, step for step and draw call for draw call.",
+    detail:
+      "Every driver follows the Intelligent Driver Model, a standard research model: speed up to the limit, keep a time gap, brake for the car in front. Nothing in the code draws a jam, yet jams form, and the space-time trail under the road shows them as red bands rolling backward while the cars move forward. The page began as a Claude artifact. To rebuild it in TypeScript without changing what a reader sees, the original stays in the repo as the oracle. Its simulation runs in lockstep with the port under a seeded random generator across 28 scenarios, with every car's position, speed and lane compared exactly after every step. Both pages also boot in one test harness with a recording canvas, and 26 scenarios compare every drawing call. Breaking a single color digit or a single timer value fails a test that names the step or call that changed. Along the way the harness caught that V8 rounds one power operation differently on Apple and Intel chips, so the saved recordings are rounded while the side-by-side comparison stays exact.",
+    honestNote:
+      "What is real: six scenarios, sliders, tap-to-brake and a fix for each, served as a static site under a strict content security policy. Where it stops: the road is a few hundred metres, every vehicle is a car, and the drivers are tuned so jams form within a minute or two, so the patterns are real and the numbers illustrative. The tests run in a simulated browser; the real-browser check is a person looking.",
+    roleTags: ["Full-Stack", "Developer Advocacy"],
+  },
+  {
     id: "consumer-credit",
     title: "Consumer Credit: What a Loan Really Costs",
     description:
@@ -563,17 +581,6 @@ export const projects: Project[] = [
     github: "https://github.com/EvanWAppel/consumer-credit",
     method:
       "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code, with the original page as the test oracle and the loan model and IRR solver planned as pure, unit-tested modules.",
-    wip: true,
-  },
-  {
-    id: "traffic-jam",
-    title: "Traffic Jam: How Jams Start",
-    description:
-      "An animated explainer on why traffic jams when nothing is in the way. Pick one of six scenarios (phantom jam, on-ramp, closed lane, crash, rubbernecking, red light), watch simulated cars from above over a space-time trail of every car, tap a car to make it brake, and switch on each scenario's fix.",
-    tech: ["TypeScript", "Canvas", "Vite", "Vitest"],
-    github: "https://github.com/EvanWAppel/traffic-jam",
-    method:
-      "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code: a seeded random source will drive the original simulation, and the port will have to reproduce every car's state step by step.",
     wip: true,
   },
   {

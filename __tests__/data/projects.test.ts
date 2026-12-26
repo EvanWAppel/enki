@@ -228,6 +228,15 @@ describe("projects data", () => {
     for (const k of ["proves", "detail", "honestNote", "method"] as const) expect(p?.[k], k).toBeTruthy();
     expect(JSON.stringify(p), "house style is em-dash-free").not.toMatch(/\u2014|—/);
   });
+  it("lists traffic-jam as a shipped public project", () => {
+    const p = projects.find((x) => x.id === "traffic-jam");
+    expect(p, "traffic-jam card is missing").toBeTruthy();
+    expect(p?.live).toBe("https://traffic-jam.evanappel.me/");
+    expect(p?.github).toBe("https://github.com/EvanWAppel/traffic-jam");
+    expect(p?.wip).toBeFalsy();
+    for (const k of ["proves", "detail", "honestNote", "method"] as const) expect(p?.[k], k).toBeTruthy();
+    expect(JSON.stringify(p), "house style is em-dash-free").not.toMatch(/\u2014|—/);
+  });
   it("lists power-mix (the US power mix explorer) with a detail page and screenshot", () => {
     const pm = projects.find((p) => p.id === "power-mix");
     expect(pm, "power-mix project is missing").toBeTruthy();
@@ -241,8 +250,8 @@ describe("projects data", () => {
   });
 
   it("carries a card for each interactive, linked to its public repo", () => {
-    const live = ["fill-lake-mead", "movie-money", "superfund", "interior-design"];
-    const comingSoon = ["federal-budget", "consumer-credit", "traffic-jam"];
+    const live = ["fill-lake-mead", "movie-money", "superfund", "interior-design", "traffic-jam"];
+    const comingSoon = ["federal-budget", "consumer-credit"];
     for (const id of [...live, ...comingSoon]) {
       const p = projects.find((x) => x.id === id);
       expect(p, `${id} card is missing`).toBeTruthy();
