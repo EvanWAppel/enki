@@ -6,7 +6,7 @@ import { getCheatSheets, type CheatSheetTopic } from "@/lib/cheatSheets";
 export const metadata = {
   title: "Cheat Sheets",
   description:
-    "Printable sheets for data analysts on working with AI, Git, Python, SQL and more, most in a technical and an executive edition.",
+    "Printable sheets for data analysts on working with AI, Git, Python, SQL and more, each in a technical and an executive edition.",
 };
 
 const formatMb = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;

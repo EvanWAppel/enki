@@ -1,0 +1,99 @@
+name: Sync cheat sheets
+
+# Snapshots EvanWAppel/signal-sheets into the site and opens (or refreshes) one PR
+# when a sheet was added, removed or changed. Nothing goes live until that PR merges.
+# Run it now with: gh workflow run sync-cheat-sheets.yml -R EvanWAppel/enki
+on:
+  schedule:
+    - cron: "17 13 * * *" # daily, 13:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-cheat-sheets
+
+jobs:
+  sync:
+    name: Sync from signal-sheets
+    # Always branch from main, so the PR carries the sync and nothing else.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: bot/sync-cheat-sheets
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # The sync script is TypeScript run by Node directly, which needs Node 22.18+.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync
+        run: |
+          old=$(jq -r .source.commit data/cheatSheets.json)
+          npm run sync:cheat-sheets
+          new=$(jq -r .source.commit data/cheatSheets.json)
+          echo "OLD=$old" >> "$GITHUB_ENV"
+          echo "NEW=$new" >> "$GITHUB_ENV"
+
+      # Prints nothing when the snapshot differs from <ref> only in the recorded commit
+      # (a signal-sheets commit that touched no sheet).
+      - name: Check for sheet changes
+        id: changes
+        run: |
+          sheet_changes() {
+            git diff --cached --name-only "$@" -- public/cheat-sheets
+            git diff --cached -U0 "$@" -- data/cheatSheets.json | grep -E '^[-+] ' | grep -v '"commit":' || true
+          }
+          git add -A public/cheat-sheets data/cheatSheets.json
+          open_pr=$(gh pr list --head "$BRANCH" --state open --json number -q '.[].number')
+          echo "open_pr=$open_pr" >> "$GITHUB_OUTPUT"
+          if [ -z "$(sheet_changes)" ]; then
+            echo "No sheet changes since signal-sheets@${OLD:0:7}."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            if [ -n "$open_pr" ]; then echo "stale=true" >> "$GITHUB_OUTPUT"; fi
+          elif [ -n "$open_pr" ] && git fetch -q origin "$BRANCH" && [ -z "$(sheet_changes FETCH_HEAD)" ]; then
+            echo "PR #$open_pr already holds this snapshot."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --cached --stat
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # main already matches signal-sheets (a revert, or a sync merged by hand), so an
+      # open bot PR would now only roll the sheets back.
+      - name: Close a stale PR
+        if: steps.changes.outputs.stale == 'true'
+        run: |
+          gh pr close "${{ steps.changes.outputs.open_pr }}" --delete-branch \
+            --comment "main already matches signal-sheets@${NEW:0:7}; closing."
+
+      # PRs opened with GITHUB_TOKEN don't trigger ci.yml, so run its checks here.
+      - name: Test
+        if: steps.changes.outputs.changed == 'true'
+        run: npm test && npm run typecheck
+
+      - name: Open or update the PR
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -qm "Sync cheat sheets from signal-sheets@${NEW:0:7}"
+          git push --force origin "$BRANCH"
+          body="Automated snapshot of [signal-sheets](https://github.com/EvanWAppel/signal-sheets/compare/${OLD}...${NEW}) by \`.github/workflows/sync-cheat-sheets.yml\`. Tests and typecheck passed in that run (ci.yml doesn't run on bot PRs). Merging deploys the new sheets; later syncs force-push this branch until it's merged."
+          pr="${{ steps.changes.outputs.open_pr }}"
+          if [ -z "$pr" ]; then
+            gh pr create --base main --head "$BRANCH" --title "Sync cheat sheets from signal-sheets" --body "$body"
+          else
+            gh pr edit "$pr" --body "$body"
+          fi

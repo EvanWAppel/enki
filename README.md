@@ -70,9 +70,13 @@ The cheat sheets are the Signal Sheets one-pagers from the
 not a live link: `scripts/sync-cheat-sheets.mts` clones that repo, copies each sheet's PDF
 and the three package PDFs into `public/cheat-sheets/`, and writes `data/cheatSheets.json`
 (topic, edition and headline per sheet, plus the source commit). Do not edit either by
-hand. To pick up new or changed sheets, run signal-sheets' `build.sh` and push there, then
-run `npm run sync:cheat-sheets` here and open a PR. Pass `-- --from <dir>` to sync from a
-local checkout instead.
+hand. To pick up new or changed sheets, run signal-sheets' `build.sh` and push to its
+`main`. Every day `.github/workflows/sync-cheat-sheets.yml` runs the sync and, if any sheet
+changed, opens (or refreshes) one PR from the bot/sync-cheat-sheets branch with tests and typecheck
+already run; merging it deploys the sheets. Don't want to wait? Run
+`gh workflow run sync-cheat-sheets.yml -R EvanWAppel/enki`. To sync by hand, run
+`npm run sync:cheat-sheets` (Node 22.18+) and open a PR; pass `-- --from <dir>` to sync from
+a local checkout instead.
 
 ## Content rules (enforced by the tests in `__tests__/`)
 

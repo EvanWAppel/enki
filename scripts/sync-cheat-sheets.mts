@@ -35,7 +35,7 @@ const GROUPS: Omit<CheatSheetGroup, "topics">[] = [
   {
     id: "two-pager",
     title: "Two-pagers",
-    blurb: "Technical-only sheets, printed front and back.",
+    blurb: "Technical editions that run two pages, printed front and back.",
   },
   {
     id: "advanced",
@@ -125,9 +125,17 @@ export function buildManifest(
   // Technical (or "Start here") before Executive.
   const editionRank = (s: CheatSheetEdition) => (s.edition === "Executive" ? 1 : 0);
 
+  // A topic belongs to one group: a two-page technical edition keeps its one-page
+  // executive under two-pagers with it.
+  const topicGroup = new Map<string, CheatSheetGroupId>();
+  for (const s of sheets) {
+    if (topicGroup.get(s.key) !== "two-pager") topicGroup.set(s.key, s.group);
+  }
+  const grouped = sheets.map((s) => ({ ...s, group: topicGroup.get(s.key)! }));
+
   const groups = GROUPS.map((g) => {
     const byKey = new Map<string, CheatSheetEdition[]>();
-    for (const s of sheets.filter((s) => s.group === g.id)) {
+    for (const s of grouped.filter((s) => s.group === g.id)) {
       byKey.set(s.key, [...(byKey.get(s.key) ?? []), s]);
     }
     const topics: (CheatSheetTopic & { rank: number })[] = [...byKey].map(([key, eds]) => {
