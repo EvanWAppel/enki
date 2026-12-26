@@ -1,7 +1,7 @@
 {
   "source": {
     "repo": "EvanWAppel/signal-sheets",
-    "commit": "a60994e6ab44177714f25553a80d966228a946a8"
+    "commit": "5725b11f223242f5f0088b007fc66f391f250ae5"
   },
   "groups": [
     {
@@ -217,7 +217,7 @@
     {
       "id": "two-pager",
       "title": "Two-pagers",
-      "blurb": "Technical-only sheets, printed front and back.",
+      "blurb": "Technical editions that run two pages, printed front and back.",
       "topics": [
         {
           "key": "revl-technical-2p",
@@ -252,6 +252,17 @@
               "headline": "Claude Code: hand off the typing, keep the judgment",
               "pages": 2,
               "pdf": "/cheat-sheets/claude-code-technical.pdf"
+            },
+            {
+              "slug": "claude-code-executive",
+              "key": "claude-code",
+              "group": "two-pager",
+              "topic": "Claude Code",
+              "edition": "Executive",
+              "category": "Working with AI",
+              "headline": "Claude Code: a fast new hire on every desk",
+              "pages": 1,
+              "pdf": "/cheat-sheets/claude-code-executive.pdf"
             }
           ]
         },
@@ -270,6 +281,17 @@
               "headline": "Regex: describe the shape of text",
               "pages": 2,
               "pdf": "/cheat-sheets/regex-technical.pdf"
+            },
+            {
+              "slug": "regex-executive",
+              "key": "regex",
+              "group": "two-pager",
+              "topic": "Regex",
+              "edition": "Executive",
+              "category": "Regex for analysts",
+              "headline": "Regular expressions: search by shape, not by spelling",
+              "pages": 1,
+              "pdf": "/cheat-sheets/regex-executive.pdf"
             }
           ]
         },
@@ -288,6 +310,17 @@
               "headline": "The command line: talk to the chef",
               "pages": 2,
               "pdf": "/cheat-sheets/command-line-technical.pdf"
+            },
+            {
+              "slug": "command-line-executive",
+              "key": "command-line",
+              "group": "two-pager",
+              "topic": "The command line",
+              "edition": "Executive",
+              "category": "The command line",
+              "headline": "The command line: work you can read, repeat and review",
+              "pages": 1,
+              "pdf": "/cheat-sheets/command-line-executive.pdf"
             }
           ]
         },
@@ -306,6 +339,17 @@
               "headline": "AGENTS.md: a note on the monitor",
               "pages": 2,
               "pdf": "/cheat-sheets/agents-md-technical.pdf"
+            },
+            {
+              "slug": "agents-md-executive",
+              "key": "agents-md",
+              "group": "two-pager",
+              "topic": "AGENTS.md",
+              "edition": "Executive",
+              "category": "Working with AI",
+              "headline": "AGENTS.md: standing orders for your AI agents",
+              "pages": 1,
+              "pdf": "/cheat-sheets/agents-md-executive.pdf"
             }
           ]
         },
@@ -324,6 +368,17 @@
               "headline": "Notebook or script? Who's typing?",
               "pages": 2,
               "pdf": "/cheat-sheets/notebooks-vs-scripts-technical.pdf"
+            },
+            {
+              "slug": "notebooks-vs-scripts-executive",
+              "key": "notebooks-vs-scripts",
+              "group": "two-pager",
+              "topic": "Notebooks vs scripts",
+              "edition": "Executive",
+              "category": "Working with AI",
+              "headline": "Notebooks explore. Scripts can be rerun.",
+              "pages": 1,
+              "pdf": "/cheat-sheets/notebooks-vs-scripts-executive.pdf"
             }
           ]
         }
@@ -378,6 +433,17 @@
               "headline": "Type hints: labels on the wires",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/type-hints-technical.pdf"
+            },
+            {
+              "slug": "type-hints-executive",
+              "key": "type-hints",
+              "group": "advanced",
+              "topic": "Python type hints",
+              "edition": "Executive",
+              "category": "Craft",
+              "headline": "Type hints: catch it at the desk, not at 2 a.m.",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/type-hints-executive.pdf"
             }
           ]
         },
@@ -396,6 +462,17 @@
               "headline": "Data structures: the right container",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/data-structures-technical.pdf"
+            },
+            {
+              "slug": "data-structures-executive",
+              "key": "data-structures",
+              "group": "advanced",
+              "topic": "Data structures",
+              "edition": "Executive",
+              "category": "Craft",
+              "headline": "Data structures: the shape decides the speed",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/data-structures-executive.pdf"
             }
           ]
         },
@@ -443,6 +520,17 @@
               "headline": "Feature selection: pack light",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/feature-selection-technical.pdf"
+            },
+            {
+              "slug": "feature-selection-executive",
+              "key": "feature-selection",
+              "group": "advanced",
+              "topic": "Feature selection",
+              "edition": "Executive",
+              "category": "Machine learning",
+              "headline": "Feature selection: fewer inputs, sturdier models",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/feature-selection-executive.pdf"
             }
           ]
         },
@@ -548,6 +636,17 @@
               "headline": "TypeScript: JS with a seatbelt",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/typescript-technical.pdf"
+            },
+            {
+              "slug": "typescript-executive",
+              "key": "typescript",
+              "group": "advanced",
+              "topic": "TypeScript",
+              "edition": "Executive",
+              "category": "Beyond Python",
+              "headline": "TypeScript: a proofreader for the web",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/typescript-executive.pdf"
             }
           ]
         },
@@ -566,6 +665,17 @@
               "headline": "Java: the enterprise workhorse",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/java-technical.pdf"
+            },
+            {
+              "slug": "java-executive",
+              "key": "java",
+              "group": "advanced",
+              "topic": "Java",
+              "edition": "Executive",
+              "category": "Beyond Python",
+              "headline": "Java: boring on purpose",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/java-executive.pdf"
             }
           ]
         },
@@ -584,6 +694,17 @@
               "headline": "Kotlin: Java, minus the paperwork",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/kotlin-technical.pdf"
+            },
+            {
+              "slug": "kotlin-executive",
+              "key": "kotlin",
+              "group": "advanced",
+              "topic": "Kotlin",
+              "edition": "Executive",
+              "category": "Beyond Python",
+              "headline": "Kotlin: modernize without the rewrite",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/kotlin-executive.pdf"
             }
           ]
         },
@@ -602,6 +723,17 @@
               "headline": "Rust: fast, safe, and strict about it",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/rust-technical.pdf"
+            },
+            {
+              "slug": "rust-executive",
+              "key": "rust",
+              "group": "advanced",
+              "topic": "Rust",
+              "edition": "Executive",
+              "category": "Beyond Python",
+              "headline": "Rust: slow to build, built to last",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/rust-executive.pdf"
             }
           ]
         },
@@ -620,6 +752,17 @@
               "headline": "Big-O: how work grows",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/big-o-technical.pdf"
+            },
+            {
+              "slug": "big-o-executive",
+              "key": "big-o",
+              "group": "advanced",
+              "topic": "Big-O notation",
+              "edition": "Executive",
+              "category": "Craft",
+              "headline": "Big-O: will it survive ten times the data?",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/big-o-executive.pdf"
             }
           ]
         },
@@ -638,6 +781,17 @@
               "headline": "MCP: one plug for every tool",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/mcp-technical.pdf"
+            },
+            {
+              "slug": "mcp-executive",
+              "key": "mcp",
+              "group": "advanced",
+              "topic": "MCP",
+              "edition": "Executive",
+              "category": "AI engineering",
+              "headline": "MCP: every plug opens a door",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/mcp-executive.pdf"
             }
           ]
         },
@@ -656,6 +810,17 @@
               "headline": "LangChain: parts for agents",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/langchain-technical.pdf"
+            },
+            {
+              "slug": "langchain-executive",
+              "key": "langchain",
+              "group": "advanced",
+              "topic": "LangChain",
+              "edition": "Executive",
+              "category": "AI engineering",
+              "headline": "LangChain: a travel adapter for AI models",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/langchain-executive.pdf"
             }
           ]
         },
@@ -674,6 +839,17 @@
               "headline": "Databases: pick by the question",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/databases-technical.pdf"
+            },
+            {
+              "slug": "databases-executive",
+              "key": "databases",
+              "group": "advanced",
+              "topic": "Databases compared",
+              "edition": "Executive",
+              "category": "Data platforms",
+              "headline": "Databases: fewer, chosen on purpose",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/databases-executive.pdf"
             }
           ]
         },
@@ -692,6 +868,17 @@
               "headline": "Graph databases: connections first",
               "pages": 1,
               "pdf": "/cheat-sheets/advanced/graph-databases-technical.pdf"
+            },
+            {
+              "slug": "graph-databases-executive",
+              "key": "graph-databases",
+              "group": "advanced",
+              "topic": "Graph databases",
+              "edition": "Executive",
+              "category": "Data platforms",
+              "headline": "Graph databases: a map of who knows whom",
+              "pages": 1,
+              "pdf": "/cheat-sheets/advanced/graph-databases-executive.pdf"
             }
           ]
         }
@@ -702,17 +889,17 @@
     {
       "label": "Technical package",
       "pdf": "/cheat-sheets/packages/signal-sheets-technical.pdf",
-      "sizeBytes": 3266905
+      "sizeBytes": 4623633
     },
     {
       "label": "Executive package",
       "pdf": "/cheat-sheets/packages/signal-sheets-executive.pdf",
-      "sizeBytes": 2310720
+      "sizeBytes": 7470182
     },
     {
       "label": "Advanced package",
       "pdf": "/cheat-sheets/packages/signal-sheets-advanced.pdf",
-      "sizeBytes": 3709886
+      "sizeBytes": 5135716
     }
   ]
 }
