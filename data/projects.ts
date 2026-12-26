@@ -573,6 +573,24 @@ export const projects: Project[] = [
     roleTags: ["Full-Stack", "Developer Advocacy"],
   },
   {
+    id: "macro-economics",
+    title: "US Economy Levers: Pull a Lever",
+    description:
+      "An interactive model of the US economy printed like a two-colour poster. Move eight levers, from the Fed's interest rate to federal spending, taxes, tariffs and oil, and watch nine linked measures (GDP, jobs, inflation, interest rates, the deficit and debt) respond quarter by quarter over five years against CBO's December 2026 forecast, with every effect's strength cited.",
+    tech: ["TypeScript", "Vite", "SVG", "Vitest", "jsdom", "Cloudflare Workers"],
+    github: "https://github.com/EvanWAppel/macro-economics",
+    live: "https://macro-economics.evanappel.me/",
+    method:
+      "Began as a single-file Claude artifact, then ported to TypeScript through the ROCRLL loop with Claude Code: the original page is the test oracle, run side by side with the port, and every merge got an adversarial review.",
+    proves:
+      "Porting an economic model and its whole interactive page to a typed codebase and proving it unchanged, number for number and element for element.",
+    detail:
+      "Blue ink is CBO's forecast and red ink is the reader's scenario; where they agree they overprint as one. Each lever runs through a small quarterly model on its own, at weak, central and strong settings drawn from the cited studies, so the page can split any change into the levers behind it, draw the range of estimates, and show when the Fed's rate hits zero. The page began as a Claude artifact. To rebuild it in TypeScript without changing what a reader sees, the original stays in the repo as the oracle. Its model runs in lockstep with the port across about 800 runs and must match exactly, and both pages boot in one test harness where 58 scenarios compare every element, style and chart path after every step, including frames in the middle of an animation. The harness also proves the rebuilt page writes no inline styles, so it can run under a strict content security policy.",
+    honestNote:
+      "What is real: eight levers, nine measures, presets, a Fed rule to switch off, and cited ranges, served as a static site under a strict content security policy. Where it stops: it is a teaching model, not a forecast. It leaves out expectations, the dollar and asset prices, long-run supply effects and foreign retaliation, and its numbers date from December 2026. The tests run in a simulated browser; the real-browser check is a person looking.",
+    roleTags: ["Full-Stack", "Developer Advocacy"],
+  },
+  {
     id: "consumer-credit",
     title: "Consumer Credit: What a Loan Really Costs",
     description:
