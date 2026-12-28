@@ -15,6 +15,9 @@ export const interactiveIds = [
   "traffic-jam",
   "interior-design",
   "macro-economics",
+  "grocery",
+  "internet",
+  "math",
 ];
 
 export function getInteractives(): Project[] {

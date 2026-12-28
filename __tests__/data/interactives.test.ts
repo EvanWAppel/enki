@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getInteractives, interactiveIds } from "@/data/interactives";
 
 describe("interactives", () => {
-  it("lists Evan's ten infographic sites in his order", () => {
+  it("lists Evan's thirteen infographic sites in his order", () => {
     expect(interactiveIds).toEqual([
       "fill-lake-mead",
       "power-mix",
@@ -14,6 +14,9 @@ describe("interactives", () => {
       "traffic-jam",
       "interior-design",
       "macro-economics",
+      "grocery",
+      "internet",
+      "math",
     ]);
   });
 

@@ -250,8 +250,8 @@ describe("projects data", () => {
   });
 
   it("carries a card for each interactive, linked to its public repo", () => {
-    const live = ["fill-lake-mead", "movie-money", "superfund", "interior-design", "traffic-jam"];
-    const comingSoon = ["federal-budget", "consumer-credit"];
+    const live = ["fill-lake-mead", "movie-money", "superfund", "interior-design", "traffic-jam", "federal-budget"];
+    const comingSoon = ["consumer-credit", "macro-economics", "grocery", "internet", "math"];
     for (const id of [...live, ...comingSoon]) {
       const p = projects.find((x) => x.id === id);
       expect(p, `${id} card is missing`).toBeTruthy();
