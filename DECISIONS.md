@@ -165,3 +165,20 @@ forgotten).
 day's lag, or one `gh workflow run`. PRs opened with `GITHUB_TOKEN` don't trigger `ci.yml`,
 so the workflow runs the checks itself. It needs the repo setting that lets Actions create
 PRs. Evan chose the PR-opening Action on 2026-12-24 and confirmed this entry on 2026-12-25.
+
+## 2026-12-28 — Interactives: link only what resolves; add grocery, internet and math
+
+**Context.** Evan asked for the tab to link every live site and to gain cards for the new
+interactives. On 2026-12-28 `macro-economics.evanappel.me` did not resolve, although its card
+(PR #101) had merged with a live link. federal-budget was live but still said coming soon.
+
+**Chosen.** federal-budget gets its live link. macro-economics goes back to coming soon until
+its domain is attached. grocery, internet and math join as coming-soon cards after it, which
+makes thirteen, the same set as the `portfolio/interactive` folder. The Superfund and Interior
+Styles cards are rewritten to match their current sites.
+
+**Rejected.** Leaving the macro-economics link up until the site ships (it's a dead link);
+adding sea-farer (a game, not one of the artifact explainers).
+
+**Why.** A visitor should never click through to a dead page. When a site ships, its card needs
+its `live` link added and `wip` removed. Drafted by Claude; Evan to confirm.

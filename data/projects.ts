@@ -498,24 +498,36 @@ export const projects: Project[] = [
     id: "superfund",
     title: "Superfund: Western Cleanup Sites, Mapped",
     description:
-      "An interactive map of the 220 Superfund National Priorities List sites in California, Idaho, Nevada, Oregon and Washington. Filter by state, status, site type, contaminant, owner or free text, then open a site to read its history, hazard score, contaminants and dates, and how the program works and who pays for it.",
-    tech: ["JavaScript", "D3", "TopoJSON", "Cloudflare"],
+      "An interactive map of 220 Superfund sites in California, Idaho, Nevada, Oregon and Washington: 166 on the National Priorities List, 7 proposed and 47 cleaned up enough to be removed. Filter by state, status, site type, contaminant, owner or free text, then open a site to read its history, hazard score, contaminants and dates, and how the program works and who pays for it.",
+    tech: ["TypeScript", "D3", "TopoJSON", "Vite", "Vitest", "Cloudflare Workers"],
     github: "https://github.com/EvanWAppel/superfund",
     live: "https://superfund.evanappel.me/",
     method:
-      "Began as a Claude artifact. The live page is that original. A TypeScript port is underway on branches through the ROCRLL loop with Claude Code, with the original as the test oracle: a jsdom harness will record what it shows across fixed scenarios, and the rebuild will have to match.",
+      "Began as a Claude artifact, then ported to TypeScript through the ROCRLL loop with Claude Code, with the original as the test oracle: a jsdom harness plays 98 scenarios on both pages side by side and the port has to match.",
     featured: true,
   },
   {
     id: "interior-design",
-    title: "Interior Styles: A Field Guide",
+    title: "Swatchbook: A Field Guide to Interior Styles",
     description:
-      "A field guide to eighteen decorating styles, led by the 1990s Global Village look, with an SVG bedroom sketch, a palette and the telltale features of each, plus a timeline of the styles.",
+      "A field guide to 23 interior styles, from the Victorian parlor to Japandi, each shown in its own colors and a typeface from its world. Open one for its room drawing, palette, materials, the details that give it away and the styles it is mistaken for, or see on a timeline when the looks peaked.",
     tech: ["TypeScript", "SVG", "Vite", "Vitest", "Cloudflare Workers"],
     github: "https://github.com/EvanWAppel/interior-design",
     live: "https://interior-design.evanappel.me/",
     method:
-      "Began as a Claude artifact and was ported to strict TypeScript through the ROCRLL loop with Claude Code, with a golden test that holds the built page to exactly what the original rendered and a content review listing every date, name and link for a human to check.",
+      "Began as a Claude artifact, was ported to strict TypeScript through the ROCRLL loop with Claude Code, then redesigned as pre-rendered pages with no client JavaScript, with a content review listing every date, name and link for a human to check.",
+    featured: true,
+  },
+  {
+    id: "federal-budget",
+    title: "Federal Budget: Balance It Yourself",
+    description:
+      "An interactive page that asks what it would take to balance the federal budget. It opens on fiscal 2026 actuals, $7.40 trillion spent and $5.40 trillion collected, and hands the reader the levers: tax rates, Social Security and Medicare reforms scored by CBO, cuts to every other program, and the interest rate on the debt.",
+    tech: ["TypeScript", "Vite", "Vitest", "jsdom", "Cloudflare Workers"],
+    github: "https://github.com/EvanWAppel/federal-budget",
+    live: "https://federal-budget.evanappel.me/",
+    method:
+      "Began as a Claude artifact, then ported to TypeScript through the ROCRLL loop with Claude Code: the original page was the test oracle, driven through 128 fixed scenarios, and the port had to reproduce every number and string it showed before a redesign as an instrument panel.",
     featured: true,
   },
   {
@@ -544,17 +556,6 @@ export const projects: Project[] = [
   // the /projects Work-in-progress section and are kept off the homepage
   // carousel. No live/demo links until they actually ship.
   {
-    id: "federal-budget",
-    title: "Federal Budget: Balance It Yourself",
-    description:
-      "An interactive page that asks what it would take to balance the federal budget. It opens on fiscal 2026 actuals, $7.40 trillion spent and $5.40 trillion collected, and hands the reader the levers: tax rates, Social Security and Medicare reforms scored by CBO, cuts to every other program, and the interest rate on the debt.",
-    tech: ["TypeScript", "Vite", "Vitest", "jsdom", "Cloudflare Workers"],
-    github: "https://github.com/EvanWAppel/federal-budget",
-    method:
-      "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code: the original page is the test oracle, driven through fixed scenarios, and the new build must reproduce every number and string it shows.",
-    wip: true,
-  },
-  {
     id: "traffic-jam",
     title: "Traffic Jam: How Jams Start",
     description:
@@ -576,10 +577,9 @@ export const projects: Project[] = [
     id: "macro-economics",
     title: "US Economy Levers: Pull a Lever",
     description:
-      "An interactive model of the US economy printed like a two-colour poster. Move eight levers, from the Fed's interest rate to federal spending, taxes, tariffs and oil, and watch nine linked measures (GDP, jobs, inflation, interest rates, the deficit and debt) respond quarter by quarter over five years against CBO's December 2026 forecast, with every effect's strength cited.",
+      "An interactive model of the US economy printed like a two-color poster. Move eight levers, from the Fed's interest rate to federal spending, taxes, tariffs and oil, and watch nine linked measures (GDP, jobs, inflation, interest rates, the deficit and debt) respond quarter by quarter over five years against CBO's December 2026 forecast, with every effect's strength cited.",
     tech: ["TypeScript", "Vite", "SVG", "Vitest", "jsdom", "Cloudflare Workers"],
     github: "https://github.com/EvanWAppel/macro-economics",
-    live: "https://macro-economics.evanappel.me/",
     method:
       "Began as a single-file Claude artifact, then ported to TypeScript through the ROCRLL loop with Claude Code: the original page is the test oracle, run side by side with the port, and every merge got an adversarial review.",
     proves:
@@ -587,8 +587,9 @@ export const projects: Project[] = [
     detail:
       "Blue ink is CBO's forecast and red ink is the reader's scenario; where they agree they overprint as one. Each lever runs through a small quarterly model on its own, at weak, central and strong settings drawn from the cited studies, so the page can split any change into the levers behind it, draw the range of estimates, and show when the Fed's rate hits zero. The page began as a Claude artifact. To rebuild it in TypeScript without changing what a reader sees, the original stays in the repo as the oracle. Its model runs in lockstep with the port across about 800 runs and must match exactly, and both pages boot in one test harness where 58 scenarios compare every element, style and chart path after every step, including frames in the middle of an animation. The harness also proves the rebuilt page writes no inline styles, so it can run under a strict content security policy.",
     honestNote:
-      "What is real: eight levers, nine measures, presets, a Fed rule to switch off, and cited ranges, served as a static site under a strict content security policy. Where it stops: it is a teaching model, not a forecast. It leaves out expectations, the dollar and asset prices, long-run supply effects and foreign retaliation, and its numbers date from December 2026. The tests run in a simulated browser; the real-browser check is a person looking.",
+      "What is real: eight levers, nine measures, presets, a Fed rule to switch off, and cited ranges, built as a static site to run under a strict content security policy. It is not deployed yet. Where it stops: it is a teaching model, not a forecast. It leaves out expectations, the dollar and asset prices, long-run supply effects and foreign retaliation, and its numbers date from December 2026. The tests run in a simulated browser; the real-browser check is a person looking.",
     roleTags: ["Full-Stack", "Developer Advocacy"],
+    wip: true,
   },
   {
     id: "consumer-credit",
@@ -599,6 +600,39 @@ export const projects: Project[] = [
     github: "https://github.com/EvanWAppel/consumer-credit",
     method:
       "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code, with the original page as the test oracle and the loan model and IRR solver planned as pure, unit-tested modules.",
+    wip: true,
+  },
+  {
+    id: "grocery",
+    title: "Grocery Store: Run a Supermarket on 2 Cents a Dollar",
+    description:
+      "A simulator of one supermarket that takes about $668,000 a week and keeps about 2 cents of each dollar. Set prices, store brands, fresh food, staff hours, pay, self-checkout and online orders, then watch the shelves, the checkout line, where each $100 goes and profit over time.",
+    tech: ["TypeScript", "Vite", "SVG", "Vitest", "jsdom"],
+    github: "https://github.com/EvanWAppel/grocery",
+    method:
+      "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code, with the original page as the test oracle: its store model and its rendered page are both recorded, and the port has to match.",
+    wip: true,
+  },
+  {
+    id: "internet",
+    title: "Internet: How Its Five Layers Work",
+    description:
+      "An animated explainer that follows one web request down through the internet's five layers, across the wire and back up at the server, drawn as nested colored squares. Demos let you stretch the round trip, drop packets, cut links and watch the route change, teach a switch its ports, and turn letters into bits.",
+    tech: ["TypeScript", "Vite", "Canvas", "SVG", "Vitest", "jsdom"],
+    github: "https://github.com/EvanWAppel/internet",
+    method:
+      "Began as a Claude artifact and is being ported to TypeScript through the ROCRLL loop with Claude Code, with the original page as the test oracle: every canvas call and every frame of the page is recorded across 27 scenarios, and the port has to match.",
+    wip: true,
+  },
+  {
+    id: "math",
+    title: "Math: Trigonometry and Calculus from One Circle",
+    description:
+      "An explorable lesson that builds trigonometry and calculus from a single circle. Drag points and move sliders through radians, sine and cosine, tangent, waves, derivatives, integrals, the fundamental theorem and Taylor series, then try a six-question quiz, with cited sources.",
+    tech: ["TypeScript", "Vite", "SVG", "MathML", "Vitest", "jsdom", "Cloudflare Workers"],
+    github: "https://github.com/EvanWAppel/math",
+    method:
+      "Began as a Claude artifact, then ported to TypeScript through the ROCRLL loop with Claude Code: both pages run side by side under test, and every rendered element has to match after every interaction at three widths.",
     wip: true,
   },
   {
